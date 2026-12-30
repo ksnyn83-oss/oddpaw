@@ -1,36 +1,53 @@
-# 🐾 ODD PAW
+# 🐾 ODD PAW v2 — 초고속 플래시 동물 카운터
 
-**Find the 1 odd animal before time runs out!**
-A super cute, instant-play eye game — tap the one animal in the grid that is *slightly* different from all the others.
+**"Which # was the Shiba?"**
+실제 동물 사진이 `0.40초 → 0.18초`로 찰칵찰칵 지나갑니다. 그 사이 목표 동물이 **몇 번째(#N)**에 나왔는지
+**5.0초 안에** 번호를 눌러 맞히는 5라운드 초고속 눈 게임.
 
 **Play:** https://ksnyn83-oss.github.io/oddpaw/
 
-## What's in it
+## 게임 루프 (1판 = 5라운드, 약 25초)
 
-- **0 lines of rules** — tap PLAY and go. Grids grow from 3×3 → 4×4 → 5×5 → 6×6 → 7×7 as you level up.
-- **8 hand-drawn SVG animals** — cat, shiba, bunny, panda, bear, frog, penguin, chick — each with 14–19 subtly different "odd" traits (sunglasses, wink, tongue out, nose color, crown, bow, folded ear, one missing cheek blush, angry brows, missing whisker, mouth change, tiny fang, eye-glint shift, 6° head tilt…).
-- **Fair for color-blind players** — most traits are shape / expression changes, not color.
-- **Juicy feedback** — touch particles (hearts, stars, paws), `+3s` time bonus, `COMBO x3!` pop, a golden ring that points out the odd one when time runs out, and a chunky *pop!* sound that climbs with your combo.
-- **SFX only, no background music** — synthesized live with the Web Audio API (works on iOS Safari), with a 🔊/🔇 toggle.
-- **Beat your friend (`?vs=` battles)** — the result screen gives you a **Challenge Friend** link (`?vs=14`). When a friend opens it, a *"A friend hit Lv.14 — beat it!"* badge appears on the home screen and the result compares your levels.
-- **Copy Score** — an emoji share card with your level, percentile rank, average speed, best combo and battle link.
-- **Ranks & percentile** — from *Curious Kitten 🐾* to *ODD PAW GOD 🌟* (Lv.14 = Top 3.2% · Hawk Eye 🦅).
-- **BEST LV** saved in `localStorage`.
-- **Zero external requests** — one self-contained `index.html` with inlined fonts (Fredoka + Nunito Sans) and inline SVG art.
+| 라운드 | 마리 수 | 1마리당 | 세트 |
+|---|---|---|---|
+| R1 WARM UP | 6 | 0.40s | 일반 고양이 속 시바견 |
+| R2 SPEED UP | 8 | 0.32s | 일반 고양이 속 코기 |
+| R3 ORANGE RUSH | 10 | 0.26s | 노란/치즈 고양이 속 시바 또는 골든 |
+| R4 WHITE OUT | 12 | 0.21s | 하얀 고양이 속 하얀 강아지(말티즈/비숑) 또는 하얀 토끼 |
+| R5 FINAL BOSS | 14 | 0.18s | 골든+치즈고양이 속 시바, 또는 하얀 강아지+토끼 속 하얀 고양이 |
+
+1. **홈**: `ODD PAW` 로고 + 깜빡이는 `#1 🐱 › #2 🐶 › #3 🐱` 미리보기 + `▶ PLAY` 하나. (`?vs=4` 배틀 배지 지원)
+2. **프리뷰 0.6초**: `FIND 🐶 Shiba` — 이번 라운드에서 찾을 동물 사진을 미리 보여줍니다.
+3. **플래시**: `#1` ~ `#N` 번호 배지와 함께 사진이 초고속으로 교체. 동물이 바뀔 때마다 골드 링 줌 팝 + 카드 셔터 스냅 + *틱!* 소리.
+4. **추측 5.0초**: `Which # was the Shiba?` — 1~N 번호 그리드(정사각 54px 이상) + **5.0초 카운트다운 바/숫자**.
+   - `5.0→2.0s`: 1.0/0.5초 간격 *틱!* · `2.0→0.0s`: 0.25초 간격으로 빨라지고 높아지는 *틱-틱-틱!*
+   - 5.0초 안에 못 누르면 **타임아웃 오답** (`⏰ TIME'S UP! It was #N`).
+5. **복기 0.8~0.9초**: 정답 사진 + `#N` + 판정(✅ YES! / ❌ It was #N! / ⏰ TIME'S UP!) → 자동으로 다음 라운드.
+   `NEXT →` 버튼으로 즉시 넘어갈 수도 있습니다(타이머·수동 이중 보장, 절대 멈추지 않음).
+6. **결과**: `4 / 5` + `🟩🟩🟥🟩🟩` + 등급(`5/5 GOD EYES ⚡`, `4/5 HAWK EYE 🦅`, `3/5 SHARP 😼`, `0~2/5 BLINKED? 😂`)
+   + 평균 응답 속도 + 라운드별 정답 `#N` 요약 + `PLAY AGAIN`·`⚔️ Challenge Friend (?vs=4)`·`📋 Copy Score`.
+
+## 특징
+- **실사 동물 사진 23장** (360×360 WebP, 총 ~400KB) — Wikimedia Commons의 CC0 / Public Domain / CC BY 2.0·3.0·4.0 사진만 사용, 워터마크 0%.
+- **외부 요청 0건**: 사진은 `assets/` 상대경로로 번들, 폰트는 `index.html`에 base64 인라인.
+- **프리로드 + `decode()`**: `PLAY` 버튼은 모든 사진의 디코딩이 끝난 뒤에만 열립니다 → 0.18초 플래시에서도 깜빡임 0ms.
+- **사운드**: Web Audio 합성 효과음만(BGM 없음) — 플래시 *틱*, 카운트다운 *째깍*(마지막 2초 가속·고음), 정답 *팡*(라운드마다 음 상승), 오답 *뾱*, 타임아웃 *뚜두*, 신기록 *딩동*. `🔊/🔇` 토글, `navigator.audioSession.type='playback'`.
+- **화면 전환 *번쩍!***: 라운드 시작·플래시 시작 시 화이트/골드 링 줌 팝 + 부드러운 셔터(피크 ≤0.5, 0.2초 이내), 동물 교체 시 골드 링 팝 + 카드 스냅. 고속 연속 점멸 없음.
+- **BEST** `localStorage` 저장, `?vs=0~5` 친구 배틀 링크, Copy Score.
 
 ## Stack
+단일 정적 사이트: `index.html` (vanilla JS + CSS + 인라인 폰트) + `assets/*.webp`. 빌드 없음, 백엔드 없음, 트래커 없음.
 
-Single static HTML file: vanilla JavaScript, CSS, inline SVG sprite, Web Audio API. No backend, no trackers, no network calls.
+## 파일
+- `index.html` — 게임 전체 (스타일·스크립트·폰트 인라인)
+- `assets/*.webp` — 실사 동물 사진 23장 (360×360)
+- `README.md`, `CREDITS.md` — 설명 및 사진 출처/라이선스
 
-## Local run
+## 사진 출처 / 라이선스 요약
+모든 사진은 [Wikimedia Commons](https://commons.wikimedia.org)에서 가져왔으며 **CC0 / Public Domain / CC BY** 라이선스입니다(CC BY-SA·NC·ND 제외).
+- **CC0 / Public Domain (7장)**: 검은 고양이 1, 치즈 고양이 2, 하얀 고양이 1, 시바견 3
+- **CC BY 2.0 (9장)**: 태비 고양이, 치즈 고양이, 코기 2, 말티즈 2, 비숑, 하얀 토끼 2
+- **CC BY 3.0 (3장)**: 골든 리트리버 3
+- **CC BY 4.0 (4장)**: 검은 고양이, 치즈 고양이, 하얀 고양이 2
 
-Open `index.html` in any modern browser, or serve the folder:
-
-```
-python3 -m http.server 8000
-```
-
-## Files
-
-- `index.html` — the whole game
-- `README.md` — this file
+사진별 제목·작가·라이선스·원본 링크는 [`CREDITS.md`](CREDITS.md)에 전부 적어 두었습니다.
