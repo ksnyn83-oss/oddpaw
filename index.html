@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#F7F7F5">
 <title>ODD PAW — Which number was the Shiba? ⚡ Flash Animal Counter</title>
-<meta name="description" content="ODD PAW — a flash animal counter that gets mean. Real animals snap past in 0.34 → 0.14 seconds, 6 → 16 of them per round: which number was the Shiba? 5 rounds, 5 seconds to answer each — and a flawless run unlocks the hidden 0.11s BONUS ROUND 6. Free, no signup.">
+<meta name="description" content="ODD PAW — a flash animal counter that gets mean. Real animals snap past in 0.34 → 0.17 seconds, 6 → 16 of them per round: which number was the Shiba? 5 rounds, 5 seconds to answer each — and a flawless run unlocks the hidden 0.13s BONUS ROUND 6. Free, no signup.">
 <meta property="og:title" content="ODD PAW — Which number was the Shiba? ⚡">
-<meta property="og:description" content="Real animals flash past at 0.34 → 0.14s each, 6 → 16 per round. Catch the Shiba's number before the timer runs out — and don't get roasted. 5 rounds + a hidden 0.11s BONUS ROUND 6 for 5/5 legends!">
+<meta property="og:description" content="Real animals flash past at 0.34 → 0.17s each, 6 → 16 per round. Catch the Shiba's number before the timer runs out — and don't get roasted. 5 rounds + a hidden 0.13s BONUS ROUND 6 for 5/5 legends!">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C6FF3D'/%3E%3Cg fill='%23111111'%3E%3Cellipse cx='32' cy='41' rx='14' ry='11'/%3E%3Ccircle cx='16' cy='28' r='6'/%3E%3Ccircle cx='27' cy='19' r='6'/%3E%3Ccircle cx='38' cy='19' r='6'/%3E%3Ccircle cx='49' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E">
@@ -145,13 +145,14 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 
 /* ---------- flash ---------- */
 .flash-frame{position:relative;width:min(74vw,54vh,320px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
-/* huge ink-black number floating right above the photo — no "#", no pill */
-.flash-num{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);z-index:4;
-  padding:0 8px;white-space:nowrap;
-  font-family:var(--display);font-weight:900;font-size:clamp(56px,15.5vw,64px);line-height:1;letter-spacing:-.02em;
-  color:var(--ink);font-variant-numeric:tabular-nums}
+/* v2.4 — huge translucent number dead-center on the photo (zero eye travel, animal still shows through) */
+.flash-num{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;
+  white-space:nowrap;user-select:none;
+  font-family:var(--display);font-weight:900;font-size:clamp(110px,32vw,165px);line-height:1;letter-spacing:-.04em;
+  color:rgba(255,255,255,.56);-webkit-text-stroke:2px rgba(17,17,17,.35);text-shadow:0 2px 14px rgba(0,0,0,.38);
+  font-variant-numeric:tabular-nums}
 .flash-num.pop{animation:numPop .09s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes numPop{0%{transform:translateX(-50%) scale(.84)}55%{transform:translateX(-50%) scale(1.1)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes numPop{0%{transform:scale(1.12)}100%{transform:scale(1)}}
 .flash-card{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#fff;
   border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
 .flash-card.snap{animation:cardSnap .09s cubic-bezier(.2,.9,.3,1) both}
@@ -383,7 +384,6 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   #home .btn-play{height:68px;font-size:29px}
   .best-chip{margin-top:12px}
   .pv-hint{margin-top:14px}
-  .flash-num{font-size:clamp(50px,13vw,58px);bottom:calc(100% + 8px)}
   .pips{margin-top:14px}
   .num-grid{--ngap:8px;width:min(100%,292px)}
   .num-grid.cols-3{width:min(100%,236px)}
@@ -413,7 +413,6 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   .find-thumb{width:34px;height:34px}
   .pv-card{width:min(38vmin,340px)}
   .flash-frame{width:min(40vmin,340px)}
-  .flash-num{font-size:64px}
   .pips{margin-top:22px}
   .guess-title{font-size:31px}
   .timer{width:min(100%,460px);margin:16px 0 18px}
@@ -501,9 +500,9 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     <!-- FLASH -->
     <div class="view view-flash" id="viewFlash">
       <div class="flash-frame" id="flashFrame">
-        <span class="flash-num" id="flashNum">1</span>
         <div class="flash-card" id="flashCard">
           <div class="flash-imgs" id="flashImgs"></div>
+          <span class="flash-num" id="flashNum">1</span>
         </div>
         <div class="ring-pop" id="ringPop"></div>
         <div class="flash-go" id="flashGo">⚡ GO!</div>
@@ -552,7 +551,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     </div>
     <div class="res-rounds" id="resRounds"></div>
     <div class="res-btns">
-      <button class="btn-r6" id="btnR6" type="button">🔥 BONUS: ROUND 6 (0.11s) →</button>
+      <button class="btn-r6" id="btnR6" type="button">🔥 BONUS: ROUND 6 (0.13s) →</button>
       <button class="btn-play btn-again" id="btnAgain" type="button"><span class="tri"></span>PLAY AGAIN</button>
       <div class="btn-row">
         <button class="btn-ghost" id="btnVs" type="button">⚔️ Challenge Friend</button>
@@ -567,7 +566,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   <div class="bonus-card" id="bonusCard" aria-live="polite">
     <div class="bc-eyebrow">🔥 HIDDEN BONUS · ROUND 6 · EXTREME</div>
     <div class="bc-title" id="bcTitle"><span id="bcTitle1">👑 LEGEND!</span> <span id="bcTitle2">TOP 0.1%</span></div>
-    <div class="bc-sub">16 animals · 0.11s each · 4.0s to answer</div>
+    <div class="bc-sub">16 animals · 0.13s each · 4.0s to answer</div>
     <img class="bc-img" id="bcImg" alt="" width="92" height="92" draggable="false">
     <div class="bc-answer" id="bcAnswer">It was #7 · Shiba</div>
     <div class="bc-meta" id="bcMeta">You picked #12 · 2.34s</div>
@@ -584,9 +583,9 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 <script>
 /* ============================================================
    ODD PAW v2.3 — ultra-fast flash animal counter (vanilla JS, zero deps)
-   5 rounds: real animals flash by (0.34s → 0.14s each) — name the number
+   5 rounds: real animals flash by (0.34s → 0.17s each) — name the number
    the target animal passed at within 5.0s. A flawless 5/5 unlocks the
-   hidden BONUS ROUND 6: 16 animals @ 0.11s, 4.0s to answer.
+   hidden BONUS ROUND 6: 16 animals @ 0.13s, 4.0s to answer.
    ============================================================ */
 (function () {
   'use strict';
@@ -644,17 +643,17 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   };
 
   /* R1: cats vs shiba · R2: cats vs corgi · R3: orange cats vs shiba/golden
-     R4: white cats vs white dog/bunny · R5: final boss (16 @ 0.14s)
-     R6 (hidden bonus, unlocked only by a flawless 5/5): 16 @ 0.11s, 4.0s to answer */
+     R4: white cats vs white dog/bunny · R5: final boss (16 @ 0.17s)
+     R6 (hidden bonus, unlocked only by a flawless 5/5): 16 @ 0.13s, 4.0s to answer */
   const ROUNDS = [
-    { n: 6,  ms: 340, guessMs: 5000, themes: [['shiba', 'cat_mix']] },                                     // WARM UP — gentle start
+    { n: 6,  ms: 340, guessMs: 5000, themes: [['shiba', 'cat_mix']] },                                     // WARM UP
     { n: 8,  ms: 260, guessMs: 5000, themes: [['corgi', 'cat_mix']] },                                     // SPEED UP
-    { n: 12, ms: 180, guessMs: 5000, themes: [['shiba', 'cat_orange'], ['golden', 'cat_orange']] },        // ORANGE RUSH — spicy from here
-    { n: 14, ms: 170, guessMs: 5000, themes: [['whitedog', 'cat_white'], ['bunny', 'cat_white']] },        // WHITE OUT — eased from 0.14s
-    { n: 16, ms: 140, guessMs: 5000, themes: [['shiba', 'boss'], ['cat_white', 'white_mix']] }             // FINAL BOSS — eased from 0.11s
+    { n: 12, ms: 180, guessMs: 5000, themes: [['shiba', 'cat_orange'], ['golden', 'cat_orange']] },        // ORANGE RUSH
+    { n: 14, ms: 200, guessMs: 5000, themes: [['whitedog', 'cat_white'], ['bunny', 'cat_white']] },        // WHITE OUT — v2.4 eased 0.17s → 0.20s
+    { n: 16, ms: 170, guessMs: 5000, themes: [['shiba', 'boss'], ['cat_white', 'white_mix']] }             // FINAL BOSS — v2.4 eased 0.14s → 0.17s
   ];
   const R6 = {
-    idx: 5, n: 16, ms: 110, guessMs: 4000, extreme: true,
+    idx: 5, n: 16, ms: 130, guessMs: 4000, extreme: true,
     themes: [['shiba', 'boss'], ['cat_white', 'white_mix']]               // golden+cheese cat · white dog+bunny
   };
 
@@ -1126,9 +1125,9 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     el.pvImg.src = IMG[r.targetId];
     el.pvTag.textContent = r.extreme ? 'EXTREME!' : 'FIND THIS!';
     el.pvTag.classList.toggle('extreme', !!r.extreme);
-    el.pvHint.textContent = r.extreme ? '16 animals · 0.11s each · one shot 👀' : 'Which number will it be? 👀';
+    el.pvHint.textContent = r.extreme ? '16 animals · 0.13s each · one shot 👀' : 'Which number will it be? 👀';
     el.guessName.textContent = r.targetName;
-    // flash image stack (all decoded up front → zero flicker at 0.11s)
+    // flash image stack (all decoded up front → zero flicker at 0.13s)
     el.flashImgs.innerHTML = '';
     flashImgs = [];
     for (let i = 0; i < r.n; i++) {
@@ -1575,7 +1574,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     el.bcImg.alt = r.targetName;
     el.bcAnswer.textContent = 'It was #' + rec.answer + ' · ' + r.targetName;
     if (rec.timeout) el.bcMeta.textContent = "⏰ Time's up — 4.0s gone!";
-    else if (win) el.bcMeta.textContent = 'You picked #' + rec.picked + ' in ' + rec.time.toFixed(2) + 's — 0.11s × 16 survived';
+    else if (win) el.bcMeta.textContent = 'You picked #' + rec.picked + ' in ' + rec.time.toFixed(2) + 's — 0.13s × 16 survived';
     else el.bcMeta.textContent = 'You picked #' + rec.picked + ' · ' + rec.time.toFixed(2) + 's';
     show('result');
     if (win) {
@@ -1652,7 +1651,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     startRound(0, now());
   }
 
-  /* hidden BONUS ROUND 6: single extreme round (16 @ 0.11s, 4.0s to answer) */
+  /* hidden BONUS ROUND 6: single extreme round (16 @ 0.13s, 4.0s to answer) */
   function startBonus() {
     if (!S.ready) return;
     ensureAudio();
