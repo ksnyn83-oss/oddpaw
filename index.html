@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#F7F7F5">
 <title>ODD PAW — Which number was the Shiba? ⚡ Flash Animal Counter</title>
-<meta name="description" content="ODD PAW — a 25-second flash animal counter. Real animals snap past in 0.2 seconds: which number was the Shiba? 5 rounds, 5 seconds to answer each. Free, no signup.">
+<meta name="description" content="ODD PAW — a flash animal counter that gets mean. Real animals snap past in 0.34 → 0.11 seconds, 6 → 16 of them per round: which number was the Shiba? 5 rounds, 5 seconds to answer each. Free, no signup.">
 <meta property="og:title" content="ODD PAW — Which number was the Shiba? ⚡">
-<meta property="og:description" content="Real animals flash past at 0.2s each. Catch the Shiba's number before the 5-second timer runs out. 5 rounds!">
+<meta property="og:description" content="Real animals flash past at 0.34 → 0.11s each, 6 → 16 per round. Catch the Shiba's number before the 5-second timer runs out — and don't get roasted. 5 rounds!">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C6FF3D'/%3E%3Cg fill='%23111111'%3E%3Cellipse cx='32' cy='41' rx='14' ry='11'/%3E%3Ccircle cx='16' cy='28' r='6'/%3E%3Ccircle cx='27' cy='19' r='6'/%3E%3Ccircle cx='38' cy='19' r='6'/%3E%3Ccircle cx='49' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E">
@@ -150,23 +150,23 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   padding:0 8px;white-space:nowrap;
   font-family:var(--display);font-weight:900;font-size:clamp(56px,15.5vw,64px);line-height:1;letter-spacing:-.02em;
   color:var(--ink);font-variant-numeric:tabular-nums}
-.flash-num.pop{animation:numPop .15s cubic-bezier(.2,1.4,.4,1) both}
+.flash-num.pop{animation:numPop .09s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes numPop{0%{transform:translateX(-50%) scale(.84)}55%{transform:translateX(-50%) scale(1.1)}100%{transform:translateX(-50%) scale(1)}}
 .flash-card{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#fff;
   border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
-.flash-card.snap{animation:cardSnap .15s cubic-bezier(.2,.9,.3,1) both}
+.flash-card.snap{animation:cardSnap .09s cubic-bezier(.2,.9,.3,1) both}
 @keyframes cardSnap{0%{transform:scale(.94)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
 .flash-imgs{position:absolute;inset:0}
 .flash-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0}
 .flash-img.on{opacity:1}
 .ring-pop{position:absolute;left:50%;top:50%;width:112%;height:112%;margin:-56% 0 0 -56%;border-radius:50%;pointer-events:none;
   border:5px solid var(--lime);opacity:0}
-.ring-pop.go{animation:ringPop .2s cubic-bezier(.2,.75,.3,1) both}
+.ring-pop.go{animation:ringPop .09s cubic-bezier(.2,.75,.3,1) both}
 @keyframes ringPop{0%{opacity:.95;transform:scale(.82)}65%{opacity:.5}100%{opacity:0;transform:scale(1.08)}}
 .flash-go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;opacity:0;white-space:nowrap;
   padding:5px 18px 7px;border-radius:16px;background:var(--lime);border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);
   font-family:var(--display);font-weight:900;font-size:clamp(32px,9.5vw,44px);letter-spacing:.5px;color:var(--ink)}
-.flash-go.go{animation:goPop .5s cubic-bezier(.2,1.6,.4,1) both}
+.flash-go.go{animation:goPop .1s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes goPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}28%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}
   60%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2) rotate(0)}}
 .pips{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:22px;min-height:12px;max-width:min(84vw,340px)}
@@ -188,11 +188,14 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 @keyframes numPulse{from{transform:scale(1)}to{transform:scale(1.1)}}
 .timer.danger .timer-num{animation:numPulse .25s ease-in-out infinite alternate}
 
-.num-grid{display:grid;gap:9px;width:min(100%,420px);justify-content:center}
-.num-btn{position:relative;min-width:54px;min-height:54px;aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;justify-content:center;
+/* 4-column centered wrap: 6→3×2, 8→4×2, 12→4×3, 14→4+4+4+2, 16→4×4 */
+.num-grid{--ngap:9px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:var(--ngap);width:min(100%,380px);margin:0 auto}
+.num-grid.cols-3{width:min(100%,300px)}
+.num-btn{position:relative;flex:0 0 calc((100% - 3 * var(--ngap)) / 4);min-width:54px;min-height:54px;aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;justify-content:center;
   font-family:var(--display);font-weight:900;font-size:clamp(26px,7.4vw,32px);color:var(--ink);font-variant-numeric:tabular-nums;
   background:#fff;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);
   transition:transform .06s ease, box-shadow .06s ease, opacity .1s linear, background .1s linear}
+.num-grid.cols-3 .num-btn{flex-basis:calc((100% - 2 * var(--ngap)) / 3)}
 .num-btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
 .num-btn.dim{opacity:.22}
 .num-btn.right{background:var(--green);color:#fff;border-color:var(--ink);box-shadow:0 4px 0 var(--ink), 0 0 0 4px var(--lime);z-index:3}
@@ -245,6 +248,14 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 .bang{position:absolute;left:50%;top:50%;pointer-events:none;width:40vmin;height:40vmin;margin:-20vmin 0 0 -20vmin;border-radius:50%;
   border:7px solid var(--lime);animation:bangOut .42s cubic-bezier(.15,.75,.3,1) forwards}
 @keyframes bangOut{0%{opacity:0;transform:scale(.25)}25%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+/* 5/5 confetti rain — neon lime / ink black / white */
+.confetti{position:absolute;top:-26px;border-radius:2px;border:1.5px solid var(--ink);opacity:0;pointer-events:none;will-change:transform,opacity;
+  animation:confettiFall 2s cubic-bezier(.25,.6,.45,1) forwards}
+@keyframes confettiFall{
+  0%{opacity:0;transform:translate3d(0,-12px,0) rotate(0)}
+  8%{opacity:1}
+  82%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--drift,0px),108vh,0) rotate(var(--spin,360deg))}}
 .combo-pop{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:900;
   font-size:clamp(34px,10vw,50px);letter-spacing:.5px;color:var(--ink);pointer-events:none;z-index:61;white-space:nowrap;
   background:var(--lime);border:2.5px solid var(--ink);border-radius:16px;padding:4px 16px 6px;box-shadow:0 4px 0 var(--ink);
@@ -266,9 +277,14 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 .res-score #resScore{font-size:clamp(84px,24vw,124px);color:var(--ink)}
 .res-score .res-of{font-size:clamp(30px,9vw,42px);color:var(--sub);font-weight:800;letter-spacing:0}
 .res-bar{font-size:clamp(24px,7.2vw,30px);letter-spacing:3px;line-height:1;margin:8px 0 12px}
-.res-rank{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 18px 7px;border-radius:99px;
-  font-family:var(--display);font-weight:900;font-size:clamp(15px,4.4vw,18px);letter-spacing:.3px;color:var(--lime);white-space:nowrap;
+.res-rank{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:9px 18px 8px;border-radius:22px;max-width:100%;
+  font-family:var(--display);font-weight:900;font-size:clamp(15px,4.4vw,18px);letter-spacing:.3px;line-height:1.2;color:var(--lime);white-space:normal;text-align:center;
   background:var(--ink)}
+/* 0~3/5: "킹받는" wiggle on the result card + rank badge */
+.res-card.mock{animation:cardMock .62s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes cardMock{0%,100%{transform:rotate(0)}14%{transform:rotate(-.9deg)}28%{transform:rotate(.85deg)}42%{transform:rotate(-.65deg)}58%{transform:rotate(.5deg)}74%{transform:rotate(-.28deg)}}
+.res-rank.mock{animation:rankMock .62s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes rankMock{0%,100%{transform:rotate(0) scale(1)}14%{transform:rotate(-3.2deg) scale(1.07)}28%{transform:rotate(3deg) scale(1.07)}42%{transform:rotate(-2.4deg) scale(1.04)}58%{transform:rotate(1.9deg) scale(1.03)}74%{transform:rotate(-.9deg) scale(1.01)}}
 .res-vs{display:none;margin-top:10px;padding:7px 13px;border-radius:11px;font-family:var(--display);font-weight:800;font-size:14px;color:var(--ink);
   background:var(--lime);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
 .res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:14px 0 10px}
@@ -313,6 +329,9 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   .pv-hint{margin-top:14px}
   .flash-num{font-size:clamp(50px,13vw,58px);bottom:calc(100% + 8px)}
   .pips{margin-top:14px}
+  .num-grid{--ngap:8px;width:min(100%,292px)}
+  .num-grid.cols-3{width:min(100%,236px)}
+  .num-btn{font-size:clamp(22px,6.4vw,28px);border-radius:15px;box-shadow:0 3px 0 var(--ink)}
   .timer{margin:8px 0 10px}
   .rv-verdict{margin-bottom:8px}
   .rv-answer{margin-top:10px}
@@ -343,7 +362,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   .guess-title{font-size:31px}
   .timer{width:min(100%,460px);margin:16px 0 18px}
   .timer-num{font-size:30px}
-  .num-grid{gap:11px;width:min(100%,480px)}
+  .num-grid{--ngap:11px;width:min(100%,480px)}
   .num-btn{min-height:66px;font-size:34px;border-radius:20px}
   .rv-card{width:min(34vmin,310px)}
   #result .res-card{max-width:460px;padding:22px 20px 20px}
@@ -353,8 +372,16 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   #result .btn-again{height:78px;font-size:33px}
   .btn-ghost{height:60px;font-size:16px}
 }
+@media (max-height:600px){
+  .num-grid{--ngap:7px;width:min(100%,244px)}
+  .num-grid.cols-3{width:min(100%,200px)}
+  .num-btn{font-size:21px;border-radius:13px}
+  .guess-title{font-size:20px}
+  .timer{margin:6px 0 8px}
+  .answer-banner{margin-top:8px;min-height:22px;font-size:17px}
+}
 @media (prefers-reduced-motion:reduce){
-  .demo-card,.demo-ans,.num-btn.gold,.timer.danger .timer-num,.flash-card.snap,.flash-num.pop{animation:none!important}
+  .demo-card,.demo-ans,.num-btn.gold,.timer.danger .timer-num,.flash-card.snap,.flash-num.pop,.res-card.mock,.res-rank.mock,.confetti{animation:none!important}
 }
 
 </style>
@@ -483,7 +510,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 <script>
 /* ============================================================
    ODD PAW v2 — ultra-fast flash animal counter (vanilla JS, zero deps)
-   5 rounds: watch real animals flash by (0.40s → 0.18s each),
+   5 rounds: watch real animals flash by (0.34s → 0.11s each),
    then name the number the target animal passed at within 5.0s.
    ============================================================ */
 (function () {
@@ -542,13 +569,13 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   };
 
   /* R1: cats vs shiba · R2: cats vs corgi · R3: orange cats vs shiba/golden
-     R4: white cats vs white dog/bunny · R5: final boss (14 @ 0.18s) */
+     R4: white cats vs white dog/bunny · R5: final boss (16 @ 0.11s) */
   const ROUNDS = [
-    { n: 6,  ms: 400, themes: [['shiba', 'cat_mix']] },
-    { n: 8,  ms: 320, themes: [['corgi', 'cat_mix']] },
-    { n: 10, ms: 260, themes: [['shiba', 'cat_orange'], ['golden', 'cat_orange']] },
-    { n: 12, ms: 210, themes: [['whitedog', 'cat_white'], ['bunny', 'cat_white']] },
-    { n: 14, ms: 180, themes: [['shiba', 'boss'], ['cat_white', 'white_mix']] }
+    { n: 6,  ms: 340, themes: [['shiba', 'cat_mix']] },                                     // WARM UP — gentle start
+    { n: 8,  ms: 260, themes: [['corgi', 'cat_mix']] },                                     // SPEED UP
+    { n: 12, ms: 180, themes: [['shiba', 'cat_orange'], ['golden', 'cat_orange']] },        // ORANGE RUSH — spicy from here
+    { n: 14, ms: 140, themes: [['whitedog', 'cat_white'], ['bunny', 'cat_white']] },        // WHITE OUT
+    { n: 16, ms: 110, themes: [['shiba', 'boss'], ['cat_white', 'white_mix']] }             // FINAL BOSS
   ];
 
   /* ---------------- timing (ms) ---------------- */
@@ -739,6 +766,94 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   }
   function sClick() { tone({ type: 'triangle', f0: 880, f1: 640, dur: 0.06, vol: 0.08 }); }
 
+  /* ---- result reactions (all synthesised, zero audio files) ---- */
+  /* 0~3 / 5: comic sad trombone "삐-용-뾰옹~" — 4 descending muted-brass wahs,
+     the last one sliding down with a wobble. */
+  function sSadTrombone() {
+    if (S.muted || !actx) return;
+    try {
+      const c = actx, t0 = c.currentTime + 0.04;
+      const notes = [
+        { f: 233.08, at: 0.00, dur: 0.28 },              // Bb3  삐
+        { f: 220.00, at: 0.30, dur: 0.28 },              // A3   용
+        { f: 207.65, at: 0.60, dur: 0.32 },              // Ab3  뾰
+        { f: 185.00, at: 0.96, dur: 1.05, f1: 146.83 }   // G3→D3 뾰옹~
+      ];
+      notes.forEach(function (n) {
+        const t = t0 + n.at;
+        const o = c.createOscillator(), o2 = c.createOscillator();
+        const lp = c.createBiquadFilter(), g = c.createGain();
+        o.type = 'sawtooth'; o2.type = 'sawtooth';
+        o.frequency.setValueAtTime(n.f, t);
+        o2.frequency.setValueAtTime(n.f * 1.004, t);
+        if (n.f1) {
+          o.frequency.exponentialRampToValueAtTime(n.f1, t + n.dur);
+          o2.frequency.exponentialRampToValueAtTime(n.f1 * 1.004, t + n.dur);
+          // comic wobble on the last note ("뾰옹~")
+          const lfo = c.createOscillator(), lg = c.createGain();
+          lfo.frequency.value = 5.2; lg.gain.value = 5.5;
+          lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+          lfo.start(t + 0.08); lfo.stop(t + n.dur + 0.02);
+        }
+        lp.type = 'lowpass'; lp.Q.value = 6;
+        lp.frequency.setValueAtTime(330, t);
+        lp.frequency.linearRampToValueAtTime(1200, t + 0.05);   // "wah" mouth opens
+        lp.frequency.exponentialRampToValueAtTime(340, t + n.dur); // and closes
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.17, t + 0.02);
+        g.gain.setValueAtTime(0.17, t + Math.max(0.05, n.dur - 0.07));
+        g.gain.exponentialRampToValueAtTime(0.0001, t + n.dur);
+        o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(c.destination);
+        o.start(t); o2.start(t); o.stop(t + n.dur + 0.05); o2.stop(t + n.dur + 0.05);
+      });
+    } catch (e) {}
+  }
+
+  /* 4 / 5: bright "빠밤!" victory fanfare (pick-up G4-C5, then a held C major chord) */
+  function sFanfare() {
+    if (S.muted || !actx) return;
+    const seq = [
+      { f: 392.00, at: 0.00, dur: 0.14, vol: 0.16 },              // G4
+      { f: 523.25, at: 0.15, dur: 0.15, vol: 0.18 },              // C5
+      { f: 659.25, at: 0.31, dur: 0.66, vol: 0.14 },              // E5
+      { f: 783.99, at: 0.31, dur: 0.66, vol: 0.14 },              // G5
+      { f: 1046.5, at: 0.31, dur: 0.78, vol: 0.15 }               // C6
+    ];
+    seq.forEach(function (n, i) {
+      tone({ type: 'triangle', f0: n.f, dur: n.dur, vol: n.vol, when: n.at });
+      tone({ type: 'sawtooth', f0: n.f, dur: n.dur, vol: n.vol * 0.26, when: n.at, lp: 2600 });
+      if (i >= 2) tone({ type: 'sine', f0: n.f * 2, dur: n.dur * 0.7, vol: n.vol * 0.22, when: n.at });
+    });
+  }
+
+  /* one hand clap: a short band-passed noise burst with a 2ms attack */
+  function clap(c, t, vol) {
+    const n = c.createBufferSource(); n.buffer = getNoise(c);
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = 900 + Math.random() * 1700;
+    bp.Q.value = 1.0 + Math.random() * 1.1;
+    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 650;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.018 + Math.random() * 0.03);
+    n.connect(bp); bp.connect(hp); hp.connect(g); g.connect(c.destination);
+    n.start(t, Math.random() * 0.008);
+    n.stop(t + 0.065);
+  }
+  /* 5 / 5: "짝짝짝짝!" applause — ~1.8s of overlapping random-interval claps */
+  function sApplause() {
+    if (S.muted || !actx) return;
+    try {
+      const c = actx, t0 = c.currentTime + 0.02, DUR = 1.8, END = t0 + DUR;
+      for (let i = 0; i < 120; i++) {
+        const when = t0 + Math.pow(Math.random(), 0.82) * DUR;
+        const env = Math.min(1, (when - t0) / 0.10 + 0.5) * Math.min(1, (END - when) / 0.45 + 0.12);
+        clap(c, when, (0.045 + Math.random() * 0.085) * env);
+      }
+    } catch (e) {}
+  }
+
   function syncSfxButtons() {
     document.querySelectorAll('[data-sfx]').forEach(function (b) {
       b.textContent = S.muted ? '🔇' : '🔊';
@@ -775,7 +890,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     timerBox: $('#timerBox'), timerNum: $('#timerNum'), timerFill: $('#timerFill'),
     viewReview: $('#viewReview'), rvVerdict: $('#rvVerdict'), rvCard: $('#rvCard'), rvImg: $('#rvImg'), rvNum: $('#rvNum'), rvAnswer: $('#rvAnswer'),
     btnNext: $('#btnNext'),
-    resNew: $('#resNew'), resScore: $('#resScore'), resBar: $('#resBar'), resRank: $('#resRank'), resVs: $('#resVs'),
+    resCard: $('.res-card'), resNew: $('#resNew'), resScore: $('#resScore'), resBar: $('#resBar'), resRank: $('#resRank'), resVs: $('#resVs'),
     stAvg: $('#stAvg'), stHit: $('#stHit'), stBest: $('#stBest'), resRounds: $('#resRounds')
   };
   const VIEWS = { preview: el.viewPreview, flash: el.viewFlash, guess: el.viewGuess, review: el.viewReview };
@@ -922,7 +1037,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     el.pvTag.textContent = 'FIND THIS!';
     el.pvHint.textContent = 'Which number will it be? 👀';
     el.guessName.textContent = r.targetName;
-    // flash image stack (all decoded up front → zero flicker at 0.18s)
+    // flash image stack (all decoded up front → zero flicker at 0.11s)
     el.flashImgs.innerHTML = '';
     flashImgs = [];
     for (let i = 0; i < r.n; i++) {
@@ -997,11 +1112,8 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   let lastTimerTenth = -1;
 
   function gridCols(n) {
-    if (n <= 6) return 3;
-    if (n <= 8) return 4;
-    if (n <= 10) return 5;
-    if (n <= 12) return 4;
-    return 5;
+    if (n <= 6) return 3;   // R1 (6) → 3×2
+    return 4;               // 8 / 12 / 14 / 16 → 4 columns (16 = clean 4×4)
   }
 
   function startGuess(t) {
@@ -1010,8 +1122,8 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     el.answerBanner.textContent = '';
     el.answerBanner.className = 'answer-banner';
     const cols = gridCols(r.n);
-    el.numGrid.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(54px, 1fr))';
-    el.numGrid.style.maxWidth = cols === 3 ? '300px' : cols === 4 ? '380px' : '420px';
+    el.numGrid.style.setProperty('--cols', String(cols));
+    el.numGrid.classList.toggle('cols-3', cols === 3);
     el.numGrid.innerHTML = '';
     numBtns = [];
     for (let i = 0; i < r.n; i++) {
@@ -1178,11 +1290,64 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   /* ============================================================
      RESULT
      ============================================================ */
-  function gradeFor(score) {
-    if (score === 5) return 'GOD EYES ⚡';
-    if (score === 4) return 'HAWK EYE 🦅';
-    if (score === 3) return 'SHARP 😼';
-    return 'BLINKED? 😂';
+  /* 0~3/5: two random "킹받는" taunts per score · 4/5 & 5/5: respect */
+  const RESULT_COPY = {
+    0: ['Did you even open your eyes? 😭', 'Screen was on, right? 💀'],
+    1: ['My cat scored higher than you. 😼', 'Official goldfish memory. 🐟'],
+    2: ['BRO BLINKED?! 👀😂', 'Even Grandma saw the Shiba. 👵'],
+    3: ['Meh… almost human speed. 🙃', 'So close, yet so blind. 😏'],
+    4: ['SHARP! Not bad, human. 🦅'],
+    5: ['GOD EYES!! Respect. ⚡👑']
+  };
+  const TAUNT_EMOJI = ['😂', '😏', '🙃', '👀', '💀', '😼', '🐟', '👵', '😭', '🤣'];
+  function copyFor(score) {
+    const arr = RESULT_COPY[score] || RESULT_COPY[0];
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  /* 0~3/5: laughing / mocking emojis pop out of the rank badge */
+  function tauntFx() {
+    const r = el.resRank.getBoundingClientRect();
+    if (!r.width) return;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (let i = 0; i < 10; i++) {
+      const d = document.createElement('div');
+      d.className = 'p mock-emoji';
+      const ang = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.5;
+      const dist = 64 + Math.random() * 88;
+      const sz = 22 + Math.random() * 16;
+      d.style.left = cx + 'px'; d.style.top = cy + 'px';
+      d.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      d.style.setProperty('--dy', (Math.sin(ang) * dist - 18).toFixed(1) + 'px');
+      d.style.setProperty('--rot', (Math.random() * 70 - 35).toFixed(0) + 'deg');
+      d.style.width = sz + 'px'; d.style.height = sz + 'px';
+      d.style.fontSize = sz + 'px';
+      d.style.margin = (-sz / 2) + 'px 0 0 ' + (-sz / 2) + 'px';
+      d.style.animationDelay = (Math.random() * 70) + 'ms';
+      d.textContent = TAUNT_EMOJI[Math.floor(Math.random() * TAUNT_EMOJI.length)];
+      elFx.appendChild(d);
+      setTimeout(function () { d.remove(); }, 1000);
+    }
+  }
+
+  /* 5/5: clean neon-lime / ink-black / white confetti rain */
+  function confettiRain() {
+    const colors = ['#C6FF3D', '#111111', '#FFFFFF', '#C6FF3D', '#111111', '#FFFFFF'];
+    for (let i = 0; i < 72; i++) {
+      const d = document.createElement('div');
+      d.className = 'confetti';
+      const w = 7 + Math.random() * 7;
+      d.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+      d.style.width = w.toFixed(1) + 'px';
+      d.style.height = (w * (0.7 + Math.random() * 1.1)).toFixed(1) + 'px';
+      d.style.background = colors[i % colors.length];
+      d.style.setProperty('--drift', (Math.random() * 130 - 65).toFixed(0) + 'px');
+      d.style.setProperty('--spin', (Math.random() * 900 - 450).toFixed(0) + 'deg');
+      d.style.animationDelay = (Math.random() * 0.4).toFixed(2) + 's';
+      d.style.animationDuration = (1.5 + Math.random() * 1.15).toFixed(2) + 's';
+      elFx.appendChild(d);
+      setTimeout(function () { d.remove(); }, 3400);
+    }
   }
   function avgTime() {
     if (!S.results.length) return 0;
@@ -1199,9 +1364,10 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   function showResult() {
     S.phase = 'idle';
     const score = S.score;
+    S.resultCopy = copyFor(score);
     el.resScore.textContent = String(score);
     el.resBar.textContent = emojiBar();
-    el.resRank.textContent = score + '/5 · ' + gradeFor(score);
+    el.resRank.textContent = S.resultCopy;
     el.stAvg.textContent = avgTime().toFixed(2);
     el.stHit.textContent = String(score);
 
@@ -1236,7 +1402,30 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     }
 
     show('result');
-    if (isNew) setTimeout(sRecord, 380);
+    playResultReaction(score);
+  }
+
+  /* result reactions: 0~3/5 = taunt wiggle + emoji pop + sad trombone ·
+     4/5 = victory fanfare · 5/5 = fanfare + applause + confetti */
+  function playResultReaction(score) {
+    el.resCard.classList.remove('mock');
+    el.resRank.classList.remove('mock');
+    if (score <= 3) {
+      S.reaction = 'taunt';
+      retrigger(el.resCard, 'mock');
+      retrigger(el.resRank, 'mock');
+      setTimeout(sSadTrombone, 160);
+      setTimeout(tauntFx, 180);
+      setTimeout(tauntFx, 520);
+    } else if (score === 4) {
+      S.reaction = 'fanfare';
+      setTimeout(sFanfare, 160);
+    } else {
+      S.reaction = 'applause';
+      setTimeout(sFanfare, 160);
+      setTimeout(sApplause, 760);
+      setTimeout(confettiRain, 200);
+    }
   }
 
   /* ---------------- share & copy ---------------- */
@@ -1253,7 +1442,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
       rounds.push('R' + (i + 1) + ':' + (r0 ? r0.answer : '?') + (r0 && r0.ok ? '✅' : (r0 && r0.timeout ? '⏰' : '❌')));
     }
     return '🐾 ODD PAW — ' + score + '/5 ' + emojiBar() + '\n' +
-      gradeFor(score) + ' · ⚡ ' + avgTime().toFixed(2) + 's avg\n' +
+      (S.resultCopy || copyFor(score)) + ' · ⚡ ' + avgTime().toFixed(2) + 's avg\n' +
       rounds.join(' ') + '\n' +
       'Can you beat me? 👉 ' + battleUrl(score);
   }
@@ -1295,6 +1484,9 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     ensureAudio();
     sStart();
     S.results = []; S.score = 0; S.pending = null; S.phase = 'idle';
+    S.resultCopy = ''; S.reaction = '';
+    el.resCard.classList.remove('mock');
+    el.resRank.classList.remove('mock');
     show('game');
     startRound(0, now());
   }
