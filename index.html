@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#F7F7F5">
 <title>ODD PAW — Which number was the Shiba? ⚡ Flash Animal Counter</title>
-<meta name="description" content="ODD PAW — a flash animal counter that gets mean. Real animals snap past in 0.34 → 0.11 seconds, 6 → 16 of them per round: which number was the Shiba? 5 rounds, 5 seconds to answer each. Free, no signup.">
+<meta name="description" content="ODD PAW — a flash animal counter that gets mean. Real animals snap past in 0.34 → 0.14 seconds, 6 → 16 of them per round: which number was the Shiba? 5 rounds, 5 seconds to answer each — and a flawless run unlocks the hidden 0.11s BONUS ROUND 6. Free, no signup.">
 <meta property="og:title" content="ODD PAW — Which number was the Shiba? ⚡">
-<meta property="og:description" content="Real animals flash past at 0.34 → 0.11s each, 6 → 16 per round. Catch the Shiba's number before the 5-second timer runs out — and don't get roasted. 5 rounds!">
+<meta property="og:description" content="Real animals flash past at 0.34 → 0.14s each, 6 → 16 per round. Catch the Shiba's number before the timer runs out — and don't get roasted. 5 rounds + a hidden 0.11s BONUS ROUND 6 for 5/5 legends!">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C6FF3D'/%3E%3Cg fill='%23111111'%3E%3Cellipse cx='32' cy='41' rx='14' ry='11'/%3E%3Ccircle cx='16' cy='28' r='6'/%3E%3Ccircle cx='27' cy='19' r='6'/%3E%3Ccircle cx='38' cy='19' r='6'/%3E%3Ccircle cx='49' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E">
@@ -318,8 +318,64 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   font-weight:800;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:70}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* =========================== HIDDEN BONUS — ROUND 6 =========================== */
+.round-chip.extreme{background:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 #FF3B30;gap:3px;padding:6px 9px 5px}
+.round-chip.extreme .k{color:#FF6B61;font-size:9px;letter-spacing:.6px}
+.round-chip.extreme .v{color:#fff;font-size:21px}
+.round-chip.extreme .of{color:#FF3B30;font-size:9px;letter-spacing:.8px;font-weight:900}
+.pv-tag.extreme{background:#FF3B30;color:#fff;animation:extPulse .45s ease-in-out infinite alternate}
+@keyframes extPulse{from{transform:scale(1)}to{transform:scale(1.09)}}
+/* extreme HUD: chip takes a bit more room, so the FIND badge steps aside to keep the animal name whole */
+#game.extreme-mode .find-k{display:none}
+#game.extreme-mode .find-pill{padding:4px 12px 4px 8px;gap:9px}
+#game.extreme-mode .find-name{font-size:18px}
+@media (max-width:380px){#game.extreme-mode .find-name{font-size:16px}}
+
+/* red/black hidden button on the 5/5 result — sits right above PLAY AGAIN */
+.btn-r6{display:none;width:100%;height:66px;border-radius:18px;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--display);font-weight:900;font-size:clamp(17px,4.9vw,21px);letter-spacing:.3px;color:#fff;white-space:nowrap;
+  background:linear-gradient(180deg,#FF3B30 0%,#C4120A 100%);border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);
+  transition:transform .06s ease, box-shadow .06s ease}
+.btn-r6.on{display:flex;animation:r6Glow 1.4s ease-in-out infinite}
+.btn-r6:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+@keyframes r6Glow{
+  0%,100%{box-shadow:0 5px 0 var(--ink), 0 0 0 0 rgba(255,59,48,0), 0 0 0 0 rgba(255,59,48,.5)}
+  50%{box-shadow:0 5px 0 var(--ink), 0 0 0 4px rgba(255,59,48,.32), 0 0 22px 4px rgba(255,59,48,.55)}}
+
+/* R6 result card — ink black, red (so close) / lime (LEGEND) */
+.bonus-card{display:none;width:100%;max-width:430px;margin:auto;flex-direction:column;align-items:center;text-align:center;
+  background:var(--ink);color:#fff;border:2.5px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 #FF3B30;
+  padding:22px 16px 18px;position:relative}
+.bonus-card.on{display:flex;animation:bonusIn .34s cubic-bezier(.2,1.5,.4,1) both}
+.bonus-card.win{box-shadow:0 6px 0 var(--lime)}
+.bonus-card.lose{box-shadow:0 6px 0 #FF3B30}
+.bonus-card.mock{animation:cardMock .62s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes bonusIn{0%{opacity:0;transform:scale(.86) rotate(-1.5deg)}100%{opacity:1;transform:none}}
+.bc-eyebrow{font-family:var(--display);font-weight:900;letter-spacing:1.9px;font-size:10.5px;color:#FF6B61}
+.bonus-card.win .bc-eyebrow{color:var(--lime)}
+.bc-title{font-family:var(--display);font-weight:900;font-size:clamp(30px,8.6vw,42px);line-height:1.04;margin:10px 0 8px;
+  letter-spacing:-.01em;color:#fff}
+.bc-title span{display:block}
+.bonus-card.win .bc-title{color:var(--lime)}
+.bc-sub{font-weight:800;font-size:13px;color:#A9A9A1;letter-spacing:.3px}
+.bc-img{width:92px;height:92px;border-radius:20px;object-fit:cover;border:2.5px solid #fff;margin:14px 0 10px;background:#fff}
+.bc-answer{font-family:var(--display);font-weight:900;font-size:22px;color:#fff}
+.bc-meta{margin-top:4px;font-weight:800;font-size:13.5px;color:#A9A9A1}
+.bc-btns{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.bc-btns .btn-r6.btn-retry{animation:none}
+
+/* R6 LEGEND fireworks dots */
+.fw{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;pointer-events:none;will-change:transform,opacity;
+  animation:fwOut .85s cubic-bezier(.12,.7,.3,1) forwards}
+@keyframes fwOut{0%{opacity:1;transform:translate(0,0) scale(.3)}65%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.7)}}
+
 /* ---------- short screens ---------- */
 @media (max-height:700px){
+  .btn-r6{height:56px;font-size:17px}
+  .bonus-card{padding:16px 14px 14px}
+  .bc-title{font-size:clamp(26px,7.6vw,34px);margin:6px 0 6px}
+  .bc-img{width:74px;height:74px;margin:10px 0 8px}
+  .bc-btns{margin-top:12px}
   .logo-wrap{margin-bottom:12px}
   svg.logo{width:clamp(230px,62vw,310px)}
   .demo{margin-bottom:16px;gap:8px}
@@ -366,6 +422,9 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   .num-btn{min-height:66px;font-size:34px;border-radius:20px}
   .rv-card{width:min(34vmin,310px)}
   #result .res-card{max-width:460px;padding:22px 20px 20px}
+  #result .bonus-card{max-width:460px;padding:26px 22px 22px}
+  .bc-title{font-size:46px}
+  #result .bonus-card .btn-again{height:78px;font-size:33px}
   .stat .v{font-size:26px}
   .res-rounds{gap:8px}
   .rc{font-size:15px;padding:5px 11px 4px}
@@ -381,7 +440,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   .answer-banner{margin-top:8px;min-height:22px;font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){
-  .demo-card,.demo-ans,.num-btn.gold,.timer.danger .timer-num,.flash-card.snap,.flash-num.pop,.res-card.mock,.res-rank.mock,.confetti{animation:none!important}
+  .demo-card,.demo-ans,.num-btn.gold,.timer.danger .timer-num,.flash-card.snap,.flash-num.pop,.res-card.mock,.res-rank.mock,.confetti,.btn-r6.on,.pv-tag.extreme,.fw,.bonus-card.on,.bonus-card.mock{animation:none!important}
 }
 
 </style>
@@ -420,7 +479,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 <!-- ============================ GAME ============================ -->
 <section id="game" class="screen" aria-label="Odd Paw game">
   <header class="hud">
-    <div class="round-chip" id="roundChip"><span class="k">ROUND</span><span class="v" id="roundNum">1</span><span class="of">/ 5</span></div>
+    <div class="round-chip" id="roundChip"><span class="k">ROUND</span><span class="v" id="roundNum">1</span><span class="of" id="roundOf">/ 5</span></div>
     <div class="find-pill" id="findPill">
       <span class="find-k">FIND</span>
       <img class="find-thumb" id="findThumb" alt="" width="30" height="30" draggable="false">
@@ -493,6 +552,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     </div>
     <div class="res-rounds" id="resRounds"></div>
     <div class="res-btns">
+      <button class="btn-r6" id="btnR6" type="button">🔥 BONUS: ROUND 6 (0.11s) →</button>
       <button class="btn-play btn-again" id="btnAgain" type="button"><span class="tri"></span>PLAY AGAIN</button>
       <div class="btn-row">
         <button class="btn-ghost" id="btnVs" type="button">⚔️ Challenge Friend</button>
@@ -502,6 +562,20 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     <!-- AD SLOT (Google AdSense ready) -->
     <div id="adSlot" hidden aria-hidden="true"></div>
   </div>
+
+  <!-- HIDDEN BONUS ROUND 6 — result card (LEGEND / So close) -->
+  <div class="bonus-card" id="bonusCard" aria-live="polite">
+    <div class="bc-eyebrow">🔥 HIDDEN BONUS · ROUND 6 · EXTREME</div>
+    <div class="bc-title" id="bcTitle"><span id="bcTitle1">👑 LEGEND!</span> <span id="bcTitle2">TOP 0.1%</span></div>
+    <div class="bc-sub">16 animals · 0.11s each · 4.0s to answer</div>
+    <img class="bc-img" id="bcImg" alt="" width="92" height="92" draggable="false">
+    <div class="bc-answer" id="bcAnswer">It was #7 · Shiba</div>
+    <div class="bc-meta" id="bcMeta">You picked #12 · 2.34s</div>
+    <div class="bc-btns">
+      <button class="btn-r6 btn-retry on" id="btnRetryR6" type="button">🔥 RETRY R6</button>
+      <button class="btn-play btn-again" id="btnAgain2" type="button"><span class="tri"></span>PLAY AGAIN</button>
+    </div>
+  </div>
 </section>
 
 <div id="fx" aria-hidden="true"></div>
@@ -509,9 +583,10 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 
 <script>
 /* ============================================================
-   ODD PAW v2 — ultra-fast flash animal counter (vanilla JS, zero deps)
-   5 rounds: watch real animals flash by (0.34s → 0.11s each),
-   then name the number the target animal passed at within 5.0s.
+   ODD PAW v2.3 — ultra-fast flash animal counter (vanilla JS, zero deps)
+   5 rounds: real animals flash by (0.34s → 0.14s each) — name the number
+   the target animal passed at within 5.0s. A flawless 5/5 unlocks the
+   hidden BONUS ROUND 6: 16 animals @ 0.11s, 4.0s to answer.
    ============================================================ */
 (function () {
   'use strict';
@@ -569,14 +644,19 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   };
 
   /* R1: cats vs shiba · R2: cats vs corgi · R3: orange cats vs shiba/golden
-     R4: white cats vs white dog/bunny · R5: final boss (16 @ 0.11s) */
+     R4: white cats vs white dog/bunny · R5: final boss (16 @ 0.14s)
+     R6 (hidden bonus, unlocked only by a flawless 5/5): 16 @ 0.11s, 4.0s to answer */
   const ROUNDS = [
-    { n: 6,  ms: 340, themes: [['shiba', 'cat_mix']] },                                     // WARM UP — gentle start
-    { n: 8,  ms: 260, themes: [['corgi', 'cat_mix']] },                                     // SPEED UP
-    { n: 12, ms: 180, themes: [['shiba', 'cat_orange'], ['golden', 'cat_orange']] },        // ORANGE RUSH — spicy from here
-    { n: 14, ms: 140, themes: [['whitedog', 'cat_white'], ['bunny', 'cat_white']] },        // WHITE OUT
-    { n: 16, ms: 110, themes: [['shiba', 'boss'], ['cat_white', 'white_mix']] }             // FINAL BOSS
+    { n: 6,  ms: 340, guessMs: 5000, themes: [['shiba', 'cat_mix']] },                                     // WARM UP — gentle start
+    { n: 8,  ms: 260, guessMs: 5000, themes: [['corgi', 'cat_mix']] },                                     // SPEED UP
+    { n: 12, ms: 180, guessMs: 5000, themes: [['shiba', 'cat_orange'], ['golden', 'cat_orange']] },        // ORANGE RUSH — spicy from here
+    { n: 14, ms: 170, guessMs: 5000, themes: [['whitedog', 'cat_white'], ['bunny', 'cat_white']] },        // WHITE OUT — eased from 0.14s
+    { n: 16, ms: 140, guessMs: 5000, themes: [['shiba', 'boss'], ['cat_white', 'white_mix']] }             // FINAL BOSS — eased from 0.11s
   ];
+  const R6 = {
+    idx: 5, n: 16, ms: 110, guessMs: 4000, extreme: true,
+    themes: [['shiba', 'boss'], ['cat_white', 'white_mix']]               // golden+cheese cat · white dog+bunny
+  };
 
   /* ---------------- timing (ms) ---------------- */
   const PREVIEW_MS = 600;
@@ -597,7 +677,8 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     t0: 0, until: 0, guessStart: 0, tickIdx: 0,
     results: [], score: 0, pending: null,
     best: 0, muted: false, vs: null, ready: false,
-    hiddenAt: 0, pendingStart: false
+    hiddenAt: 0, pendingStart: false,
+    mode: 'normal', guessMs: GUESS_MS, bonusRec: null
   };
   try { S.best = Math.max(0, Math.min(5, parseInt(localStorage.getItem(LS_BEST), 10) || 0)); } catch (e) {}
   try { S.muted = localStorage.getItem(LS_SOUND) === '0'; } catch (e) {}
@@ -841,15 +922,17 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     n.start(t, Math.random() * 0.008);
     n.stop(t + 0.065);
   }
-  /* 5 / 5: "짝짝짝짝!" applause — ~1.8s of overlapping random-interval claps */
-  function sApplause() {
+  /* 5 / 5: "짝짝짝짝!" applause — ~1.8s of overlapping random-interval claps
+     boost=true (R6 LEGEND): 우렁찬 박수 — 2.8s, more hands, louder */
+  function sApplause(boost) {
     if (S.muted || !actx) return;
     try {
-      const c = actx, t0 = c.currentTime + 0.02, DUR = 1.8, END = t0 + DUR;
-      for (let i = 0; i < 120; i++) {
+      const c = actx, t0 = c.currentTime + 0.02, DUR = boost ? 2.8 : 1.8, END = t0 + DUR;
+      const count = boost ? 280 : 120, gain = boost ? 1.7 : 1;
+      for (let i = 0; i < count; i++) {
         const when = t0 + Math.pow(Math.random(), 0.82) * DUR;
         const env = Math.min(1, (when - t0) / 0.10 + 0.5) * Math.min(1, (END - when) / 0.45 + 0.12);
-        clap(c, when, (0.045 + Math.random() * 0.085) * env);
+        clap(c, when, Math.min(0.34, (0.045 + Math.random() * 0.085) * env * gain));
       }
     } catch (e) {}
   }
@@ -881,7 +964,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   const el = {
     homeVs: $('#homeVs'), vsTxt: $('#vsTxt'), bestChip: $('#bestChip'), bestScore: $('#bestScore'),
     playLabel: $('#playLabel'),
-    roundChip: $('#roundChip'), roundNum: $('#roundNum'),
+    roundChip: $('#roundChip'), roundNum: $('#roundNum'), roundOf: $('#roundOf'),
     findThumb: $('#findThumb'), findName: $('#findName'),
     viewPreview: $('#viewPreview'), pvImg: $('#pvImg'), pvTag: $('#pvTag'), pvHint: $('#pvHint'),
     viewFlash: $('#viewFlash'), flashCard: $('#flashCard'), flashImgs: $('#flashImgs'), flashNum: $('#flashNum'),
@@ -891,7 +974,10 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     viewReview: $('#viewReview'), rvVerdict: $('#rvVerdict'), rvCard: $('#rvCard'), rvImg: $('#rvImg'), rvNum: $('#rvNum'), rvAnswer: $('#rvAnswer'),
     btnNext: $('#btnNext'),
     resCard: $('.res-card'), resNew: $('#resNew'), resScore: $('#resScore'), resBar: $('#resBar'), resRank: $('#resRank'), resVs: $('#resVs'),
-    stAvg: $('#stAvg'), stHit: $('#stHit'), stBest: $('#stBest'), resRounds: $('#resRounds')
+    stAvg: $('#stAvg'), stHit: $('#stHit'), stBest: $('#stBest'), resRounds: $('#resRounds'),
+    btnR6: $('#btnR6'), bonusCard: $('#bonusCard'), bcTitle: $('#bcTitle'), bcImg: $('#bcImg'),
+    bcTitle1: $('#bcTitle1'), bcTitle2: $('#bcTitle2'),
+    bcAnswer: $('#bcAnswer'), bcMeta: $('#bcMeta')
   };
   const VIEWS = { preview: el.viewPreview, flash: el.viewFlash, guess: el.viewGuess, review: el.viewReview };
   let flashImgs = [];
@@ -1013,7 +1099,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   function buildRound(idx) {
-    const def = ROUNDS[idx];
+    const def = S.mode === 'bonus' ? R6 : ROUNDS[idx];
     const theme = pick(def.themes);
     const targetKey = theme[0], decoyKey = theme[1];
     const targetId = pick(GROUPS[targetKey]);
@@ -1023,19 +1109,24 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     const seq = [];
     for (let i = 0; i < n; i++) seq.push(i === targetIdx ? targetId : pick(pool));
     return {
-      idx: idx, n: n, ms: def.ms, targetKey: targetKey, decoyKey: decoyKey,
+      idx: def.idx !== undefined ? def.idx : idx, n: n, ms: def.ms, guessMs: def.guessMs || GUESS_MS,
+      extreme: !!def.extreme, targetKey: targetKey, decoyKey: decoyKey,
       targetId: targetId, targetName: NAMES[targetKey], targetIdx: targetIdx, seq: seq
     };
   }
 
   function prepareRoundDom(r) {
     el.roundNum.textContent = String(r.idx + 1);
+    el.roundOf.textContent = r.extreme ? 'EXTREME' : '/ 5';
+    el.roundChip.classList.toggle('extreme', !!r.extreme);
+    screens.game.classList.toggle('extreme-mode', !!r.extreme);
     el.findThumb.src = IMG[r.targetId];
     el.findThumb.alt = r.targetName;
     el.findName.textContent = r.targetName;
     el.pvImg.src = IMG[r.targetId];
-    el.pvTag.textContent = 'FIND THIS!';
-    el.pvHint.textContent = 'Which number will it be? 👀';
+    el.pvTag.textContent = r.extreme ? 'EXTREME!' : 'FIND THIS!';
+    el.pvTag.classList.toggle('extreme', !!r.extreme);
+    el.pvHint.textContent = r.extreme ? '16 animals · 0.11s each · one shot 👀' : 'Which number will it be? 👀';
     el.guessName.textContent = r.targetName;
     // flash image stack (all decoded up front → zero flicker at 0.11s)
     el.flashImgs.innerHTML = '';
@@ -1138,15 +1229,18 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
       numBtns.push(b);
     }
     S.guessStart = t;
+    S.guessMs = r.guessMs || GUESS_MS;
     S.tickIdx = 0;
+    // skip tick thresholds the round's timer never reaches (e.g. 4.0s boss skips 4.5 and 4.0)
+    while (S.tickIdx < TICKS.length && (S.guessMs / 1000) <= TICKS[S.tickIdx]) S.tickIdx++;
     lastTimerTenth = -1;
-    setPhase('guess', GUESS_MS, t);
-    updateTimer(GUESS_MS / 1000);
+    setPhase('guess', S.guessMs, t);
+    updateTimer(S.guessMs / 1000);
     sGo();
   }
 
   function updateTimer(remain) {
-    el.timerFill.style.width = Math.max(0, Math.min(100, (remain / (GUESS_MS / 1000)) * 100)).toFixed(2) + '%';
+    el.timerFill.style.width = Math.max(0, Math.min(100, (remain / (S.guessMs / 1000)) * 100)).toFixed(2) + '%';
     const tenth = Math.ceil(remain * 10);
     if (tenth !== lastTimerTenth) {
       lastTimerTenth = tenth;
@@ -1173,7 +1267,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     if (ok) {
       btn.classList.add('right');
       burstAt(btn, 14, true);
-      sCorrect(S.roundIdx);
+      sCorrect(S.mode === 'bonus' ? 5 : S.roundIdx);
       el.answerBanner.className = 'answer-banner ok';
       el.answerBanner.textContent = '✅ YES! It was ' + rec.answer + '!';
       setPhase('ring', CORRECT_RING_MS, t);
@@ -1189,7 +1283,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 
   function onTimeout() {
     const r = S.round;
-    const rec = { r: S.roundIdx, ok: false, picked: null, answer: r.targetIdx + 1, time: GUESS_MS / 1000, timeout: true };
+    const rec = { r: S.roundIdx, ok: false, picked: null, answer: r.targetIdx + 1, time: S.guessMs / 1000, timeout: true };
     S.pending = rec;
     for (let k = 0; k < numBtns.length; k++) numBtns[k].classList.add('dim');
     if (numBtns[r.targetIdx]) numBtns[r.targetIdx].classList.add('gold');
@@ -1204,6 +1298,12 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     const rec = S.pending;
     const r = S.round;
     if (!rec) return;
+    if (S.mode === 'bonus') {           // hidden boss: straight to the LEGEND / so-close screen
+      S.bonusRec = rec;
+      S.phase = 'idle';
+      showBonusResult(rec);
+      return;
+    }
     const dur = rec.timeout ? TIMEOUT_REVIEW_MS : (rec.ok ? CORRECT_REVIEW_MS : WRONG_REVIEW_MS);
     S.results[rec.r] = rec;
     if (rec.ok) S.score++;
@@ -1330,10 +1430,13 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     }
   }
 
-  /* 5/5: clean neon-lime / ink-black / white confetti rain */
-  function confettiRain() {
-    const colors = ['#C6FF3D', '#111111', '#FFFFFF', '#C6FF3D', '#111111', '#FFFFFF'];
-    for (let i = 0; i < 72; i++) {
+  /* 5/5: clean neon-lime / ink-black / white confetti rain (mult 2 = R6 LEGEND: 2× + fireworks) */
+  function confettiRain(mult) {
+    mult = mult || 1;
+    const colors = mult >= 2
+      ? ['#C6FF3D', '#FFFFFF', '#FF3B30', '#FFD60A', '#111111', '#C6FF3D']
+      : ['#C6FF3D', '#111111', '#FFFFFF', '#C6FF3D', '#111111', '#FFFFFF'];
+    for (let i = 0; i < 72 * mult; i++) {
       const d = document.createElement('div');
       d.className = 'confetti';
       const w = 7 + Math.random() * 7;
@@ -1348,6 +1451,29 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
       elFx.appendChild(d);
       setTimeout(function () { d.remove(); }, 3400);
     }
+    if (mult >= 2) fireworksFx();
+  }
+  /* R6 LEGEND: three radial firework bursts popping behind the confetti */
+  function fireworksFx() {
+    const spots = [[0.22, 0.24], [0.78, 0.28], [0.5, 0.16]];
+    const cols = ['#C6FF3D', '#FFFFFF', '#FF3B30', '#FFD60A'];
+    spots.forEach(function (sp, si) {
+      setTimeout(function () {
+        const cx = window.innerWidth * sp[0], cy = window.innerHeight * sp[1];
+        for (let i = 0; i < 26; i++) {
+          const d = document.createElement('div');
+          d.className = 'fw';
+          const ang = (Math.PI * 2 * i) / 26 + Math.random() * 0.3;
+          const dist = 70 + Math.random() * 120;
+          d.style.left = cx + 'px'; d.style.top = cy + 'px';
+          d.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+          d.style.setProperty('--dy', (Math.sin(ang) * dist + 46).toFixed(1) + 'px');
+          d.style.background = cols[i % cols.length];
+          elFx.appendChild(d);
+          setTimeout(function () { d.remove(); }, 950);
+        }
+      }, si * 240);
+    });
   }
   function avgTime() {
     if (!S.results.length) return 0;
@@ -1363,7 +1489,11 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 
   function showResult() {
     S.phase = 'idle';
+    S.mode = 'normal';
     const score = S.score;
+    el.resCard.style.display = '';
+    el.bonusCard.classList.remove('on', 'win', 'lose', 'mock');
+    el.btnR6.classList.toggle('on', score === 5);   // hidden BONUS ROUND 6 appears only on a flawless 5/5
     S.resultCopy = copyFor(score);
     el.resScore.textContent = String(score);
     el.resBar.textContent = emojiBar();
@@ -1428,6 +1558,36 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     }
   }
 
+  /* ============================================================
+     HIDDEN BONUS — ROUND 6 result (LEGEND / So close)
+     ============================================================ */
+  function showBonusResult(rec) {
+    S.phase = 'idle';
+    const r = S.round;
+    const win = !!rec.ok;
+    S.reaction = win ? 'legend' : 'so-close';
+    el.resCard.style.display = 'none';
+    el.bonusCard.classList.remove('mock', 'win', 'lose');
+    el.bonusCard.classList.add('on', win ? 'win' : 'lose');
+    if (win) { el.bcTitle1.textContent = '👑 LEGEND!'; el.bcTitle2.textContent = 'TOP 0.1%'; }
+    else { el.bcTitle1.textContent = '😂 So close,'; el.bcTitle2.textContent = 'legend!'; }
+    el.bcImg.src = IMG[r.targetId];
+    el.bcImg.alt = r.targetName;
+    el.bcAnswer.textContent = 'It was #' + rec.answer + ' · ' + r.targetName;
+    if (rec.timeout) el.bcMeta.textContent = "⏰ Time's up — 4.0s gone!";
+    else if (win) el.bcMeta.textContent = 'You picked #' + rec.picked + ' in ' + rec.time.toFixed(2) + 's — 0.11s × 16 survived';
+    else el.bcMeta.textContent = 'You picked #' + rec.picked + ' · ' + rec.time.toFixed(2) + 's';
+    show('result');
+    if (win) {
+      setTimeout(sFanfare, 140);
+      setTimeout(function () { sApplause(true); }, 700);       // 우렁찬 박수
+      setTimeout(function () { confettiRain(2); }, 160);       // 컨페티 폭죽 2배
+    } else {
+      setTimeout(function () { retrigger(el.bonusCard, 'mock'); }, 40);
+      setTimeout(sSadTrombone, 160);
+    }
+  }
+
   /* ---------------- share & copy ---------------- */
   function baseUrl() {
     if (location.protocol === 'http:' || location.protocol === 'https:') return location.origin + location.pathname;
@@ -1484,6 +1644,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     ensureAudio();
     sStart();
     S.results = []; S.score = 0; S.pending = null; S.phase = 'idle';
+    S.mode = 'normal'; S.bonusRec = null;
     S.resultCopy = ''; S.reaction = '';
     el.resCard.classList.remove('mock');
     el.resRank.classList.remove('mock');
@@ -1491,8 +1652,24 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     startRound(0, now());
   }
 
+  /* hidden BONUS ROUND 6: single extreme round (16 @ 0.11s, 4.0s to answer) */
+  function startBonus() {
+    if (!S.ready) return;
+    ensureAudio();
+    sStart();
+    S.mode = 'bonus'; S.bonusRec = null; S.pending = null; S.phase = 'idle';
+    S.resultCopy = ''; S.reaction = '';
+    el.resCard.style.display = '';
+    el.bonusCard.classList.remove('on', 'win', 'lose', 'mock');
+    show('game');
+    startRound(0, now());
+  }
+
   $('#btnPlay').addEventListener('click', startGame);
   $('#btnAgain').addEventListener('click', startGame);
+  $('#btnAgain2').addEventListener('click', startGame);
+  $('#btnR6').addEventListener('click', function () { ensureAudio(); sClick(); startBonus(); });
+  $('#btnRetryR6').addEventListener('click', function () { ensureAudio(); sClick(); startBonus(); });
   $('#btnVs').addEventListener('click', function () {
     ensureAudio(); sClick();
     copyText(battleUrl(S.score)).then(function (ok) {
@@ -1515,12 +1692,14 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     info: function () {
       const r = S.round;
       return r ? {
-        round: r.idx + 1, n: r.n, ms: r.ms, target: r.targetName, targetKey: r.targetKey, decoyKey: r.decoyKey,
+        round: r.idx + 1, n: r.n, ms: r.ms, guessMs: r.guessMs, extreme: !!r.extreme,
+        target: r.targetName, targetKey: r.targetKey, decoyKey: r.decoyKey,
         targetId: r.targetId, targetIdx: r.targetIdx, answer: r.targetIdx + 1, seq: r.seq.slice(),
-        phase: S.phase, score: S.score, results: S.results.length
-      } : { phase: S.phase, score: S.score, results: S.results.length };
+        mode: S.mode, phase: S.phase, score: S.score, results: S.results.length, bonus: S.bonusRec
+      } : { mode: S.mode, phase: S.phase, score: S.score, results: S.results.length, bonus: S.bonusRec };
     },
-    start: startGame
+    start: startGame,
+    startBonus: startBonus
   };
 })();
 
