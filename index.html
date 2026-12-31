@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#F7F7F5">
 <title>ODD PAW — Which number was the Shiba? ⚡ Flash Animal Counter</title>
-<meta name="description" content="ODD PAW — a flash animal counter that gets mean. Real animals snap past in 0.38 → 0.20 seconds, 6 → 14 of them per round: which number was the Shiba? 5 rounds, 5 seconds to answer each — and a flawless run unlocks the hidden 0.13s BONUS ROUND 6. Free, no signup.">
+<meta name="description" content="ODD PAW — a flash animal counter that gets mean. Real animals snap past in 0.38 → 0.20 seconds, 6 → 14 of them per round: which number was the Shiba? 5 rounds, 5 seconds to answer each, one revenge retry per round — and a flawless 5/5 unlocks the hidden 0.13s BONUS ROUND 6. Free, no signup.">
 <meta property="og:title" content="ODD PAW — Which number was the Shiba? ⚡">
 <meta property="og:description" content="Real animals flash past at 0.38 → 0.20s each, 6 → 14 per round. Catch the Shiba's number before the timer runs out — and don't get roasted. 5 rounds + a hidden 0.13s BONUS ROUND 6 for 5/5 legends!">
 <meta property="og:type" content="website">
@@ -61,6 +61,13 @@ img{-webkit-user-drag:none}
   background:var(--lime);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .vs-badge b{font-weight:900}
 #home.has-vs .vs-badge{display:inline-flex}
+
+/* v2.6 — Happy New Year 2027 pill (shown only 2026-12-31 ~ 2027-01-07 by JS) */
+.ny-pill{display:none;align-items:center;justify-content:center;gap:6px;flex:none;margin:0 0 14px;padding:6px 15px 5px;border-radius:99px;
+  font-family:var(--display);font-weight:900;font-size:clamp(12.5px,3.6vw,14px);letter-spacing:.9px;color:var(--ink);white-space:nowrap;
+  background:var(--lime);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);animation:nyPop .5s cubic-bezier(.2,1.6,.4,1) both}
+.ny-pill.on{display:inline-flex}
+@keyframes nyPop{0%{opacity:0;transform:scale(.6) rotate(-4deg)}100%{opacity:1;transform:none}}
 
 .logo-wrap{margin:0 0 20px;flex:none}
 svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
@@ -214,11 +221,13 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 .rv-verdict.ok{color:var(--green)}
 .rv-verdict.bad{color:var(--red)}
 .rv-verdict.to{color:var(--ink)}
+.rv-verdict.mid{color:var(--ink)}
 .rv-card{position:relative;width:min(58vw,46vh,270px);aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:#fff;
   border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);
   animation:rvIn .24s cubic-bezier(.2,1.5,.4,1) both}
 .rv-card.ok{box-shadow:0 5px 0 var(--ink), 0 0 0 4px var(--green)}
 .rv-card.bad,.rv-card.to{box-shadow:0 5px 0 var(--ink), 0 0 0 4px var(--red)}
+.rv-card.mid{box-shadow:0 5px 0 var(--ink), 0 0 0 4px #FFD60A}
 .rv-card img{width:100%;height:100%;object-fit:cover;display:block}
 .rv-num{position:absolute;left:10px;top:10px;padding:2px 11px 3px;border-radius:10px;
   font-family:var(--display);font-weight:900;font-size:clamp(24px,7vw,32px);line-height:1.1;color:var(--ink);
@@ -230,6 +239,34 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   background:var(--lime);border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);
   transition:transform .06s ease, box-shadow .06s ease}
 .btn-next:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+
+/* ---------- v2.6 RETRY prompt (first miss / timeout → 1 revenge try, answer never spoiled) ---------- */
+.view-retry{gap:0}
+.rt-verdict{font-family:var(--display);font-weight:900;font-size:clamp(34px,10vw,46px);letter-spacing:-.01em;line-height:1;color:var(--red);margin-bottom:8px;text-align:center}
+.rt-verdict.to{color:var(--ink)}
+.rt-feedback{font-family:var(--display);font-weight:800;font-size:clamp(13.5px,3.9vw,16px);color:var(--sub);text-align:center;line-height:1.25;margin-bottom:14px;max-width:320px}
+.rt-card{position:relative;width:min(44vw,25vh,186px);aspect-ratio:1/1;border-radius:22px;overflow:hidden;flex:none;background:#fff;
+  border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);animation:rvIn .22s cubic-bezier(.2,1.5,.4,1) both}
+.rt-card img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-tag{position:absolute;left:8px;top:8px;padding:3px 9px 2px;border-radius:9px;font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:.7px;color:var(--ink);
+  background:var(--lime);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.rt-hint{margin-top:14px;font-family:var(--display);font-weight:800;font-size:clamp(12.5px,3.6vw,15px);color:var(--sub);text-align:center;letter-spacing:.1px}
+.btn-retry{margin-top:16px;width:min(100%,330px);height:68px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:8px;flex:none;
+  font-family:var(--display);font-weight:900;font-size:clamp(22px,6.4vw,27px);letter-spacing:.4px;color:var(--ink);white-space:nowrap;
+  background:var(--lime);border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);
+  transition:transform .06s ease, box-shadow .06s ease;animation:retryPulse 1.15s ease-in-out infinite}
+.btn-retry .rt-left{font-size:.6em;font-weight:900;letter-spacing:.6px;opacity:.7}
+.btn-retry:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+@keyframes retryPulse{0%,100%{box-shadow:0 5px 0 var(--ink), 0 0 0 0 rgba(198,255,61,.6)}50%{box-shadow:0 5px 0 var(--ink), 0 0 0 7px rgba(198,255,61,0)}}
+.btn-skip{margin-top:12px;padding:8px 18px;border-radius:12px;flex:none;font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.5px;color:var(--sub);
+  background:transparent;border:2px solid #C9C9C3;transition:transform .06s ease, background .12s}
+.btn-skip:active{transform:translateY(2px);background:#EFEFEA}
+/* 2nd-try flag (shown on retry pass only) */
+.rt-flag{display:none;align-items:center;gap:5px;margin:0 0 9px;padding:4px 12px 3px;border-radius:99px;flex:none;
+  font-family:var(--display);font-weight:900;font-size:11.5px;letter-spacing:1px;color:var(--ink);
+  background:#FFF3B0;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);white-space:nowrap}
+.rt-flag.flash{margin:12px 0 0}
+#game.second-try .rt-flag{display:inline-flex}
 
 /* ---------- fx layer ---------- */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
@@ -278,6 +315,11 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 .res-score #resScore{font-size:clamp(84px,24vw,124px);color:var(--ink)}
 .res-score .res-of{font-size:clamp(30px,9vw,42px);color:var(--sub);font-weight:800;letter-spacing:0}
 .res-bar{font-size:clamp(24px,7.2vw,30px);letter-spacing:3px;line-height:1;margin:8px 0 12px}
+.res-perfect{display:none;align-items:center;justify-content:center;gap:5px;margin:-4px 0 12px;padding:6px 14px 5px;border-radius:99px;
+  font-family:var(--display);font-weight:900;font-size:12.5px;letter-spacing:1.3px;color:var(--ink);
+  background:var(--lime);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);animation:perfectPop .45s cubic-bezier(.2,1.7,.4,1) both}
+.res-perfect.on{display:inline-flex}
+@keyframes perfectPop{0%{opacity:0;transform:scale(.5) rotate(-5deg)}100%{opacity:1;transform:none}}
 .res-rank{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:9px 18px 8px;border-radius:22px;max-width:100%;
   font-family:var(--display);font-weight:900;font-size:clamp(15px,4.4vw,18px);letter-spacing:.3px;line-height:1.2;color:var(--lime);white-space:normal;text-align:center;
   background:var(--ink)}
@@ -300,6 +342,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 .rc b{font-weight:900}
 .rc .rc-r{font-size:10.5px;letter-spacing:.7px;color:var(--sub);font-weight:800}
 .rc.ok{border-color:var(--green);background:#E8FAF2}
+.rc.try{border-color:#E5B200;background:#FFF8DC}
 .rc.bad{border-color:var(--red);background:#FFEDEB}
 .rc.to{border-color:var(--ink);background:#F1F1EC}
 .res-btns{width:100%;display:flex;flex-direction:column;gap:10px}
@@ -359,7 +402,8 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 .bc-title span{display:block}
 .bonus-card.win .bc-title{color:var(--lime)}
 .bc-sub{font-weight:800;font-size:13px;color:#A9A9A1;letter-spacing:.3px}
-.bc-img{width:92px;height:92px;border-radius:20px;object-fit:cover;border:2.5px solid #fff;margin:14px 0 10px;background:#fff}
+.bc-img{width:92px;height:92px;border-radius:20px;object-fit:cover;border:2.5px solid #fff;margin:14px 0 6px;background:#fff}
+.bc-try{font-size:34px;line-height:1;margin:0 0 4px}
 .bc-answer{font-family:var(--display);font-weight:900;font-size:22px;color:#fff}
 .bc-meta{margin-top:4px;font-weight:800;font-size:13.5px;color:#A9A9A1}
 .bc-btns{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:18px}
@@ -392,6 +436,13 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   .rv-verdict{margin-bottom:8px}
   .rv-answer{margin-top:10px}
   .btn-next{margin-top:10px;height:50px}
+  .rt-card{width:min(38vw,22vh,150px);border-radius:18px}
+  .rt-verdict{font-size:clamp(28px,8.6vw,38px);margin-bottom:5px}
+  .rt-feedback{margin-bottom:9px}
+  .rt-hint{margin-top:9px}
+  .btn-retry{height:56px;margin-top:10px;font-size:22px}
+  .btn-skip{margin-top:8px;padding:6px 14px;font-size:13px}
+  .ny-pill{margin-bottom:10px}
   .res-card{padding:14px 14px 14px}
   .res-score #resScore{font-size:clamp(72px,21vw,104px)}
   .res-stats{margin:10px 0 8px}
@@ -439,7 +490,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   .answer-banner{margin-top:8px;min-height:22px;font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){
-  .demo-card,.demo-ans,.num-btn.gold,.timer.danger .timer-num,.flash-card.snap,.flash-num.pop,.res-card.mock,.res-rank.mock,.confetti,.btn-r6.on,.pv-tag.extreme,.fw,.bonus-card.on,.bonus-card.mock{animation:none!important}
+  .demo-card,.demo-ans,.num-btn.gold,.timer.danger .timer-num,.flash-card.snap,.flash-num.pop,.res-card.mock,.res-rank.mock,.confetti,.btn-r6.on,.pv-tag.extreme,.fw,.bonus-card.on,.bonus-card.mock,.btn-retry,.ny-pill,.res-perfect{animation:none!important}
 }
 
 </style>
@@ -451,6 +502,8 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 <section id="home" class="screen on" aria-label="ODD PAW home">
   <div class="vs-badge" id="homeVs">⚔️&nbsp;<span>A friend scored <b id="vsTxt">4/5</b> — beat it!</span></div>
   <button class="sfx-btn sfx-home" data-sfx type="button" aria-label="Toggle sound">🔊</button>
+
+  <div class="ny-pill" id="nyPill" aria-label="Happy New Year 2027">🎉 HAPPY NEW YEAR 2027!</div>
 
   <div class="logo-wrap">
     <svg class="logo" viewBox="0 0 430 122" role="img" aria-label="ODD PAW">
@@ -508,10 +561,12 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
         <div class="flash-go" id="flashGo">⚡ GO!</div>
       </div>
       <div class="pips" id="pips"></div>
+      <div class="rt-flag flash" id="flashRetryFlag">🔁 2ND TRY · LAST SHOT</div>
     </div>
 
     <!-- GUESS -->
     <div class="view view-guess" id="viewGuess">
+      <div class="rt-flag" id="guessRetryFlag">🔁 2ND TRY · LAST SHOT</div>
       <div class="guess-title" id="guessTitle">Which number was the <b id="guessName">Shiba</b>?</div>
       <div class="timer" id="timerBox">
         <span class="timer-ic">⏱</span>
@@ -532,6 +587,19 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
       <div class="rv-answer" id="rvAnswer">It was 4!</div>
       <button class="btn-next" id="btnNext" type="button">NEXT →</button>
     </div>
+
+    <!-- RETRY PROMPT (v2.6 — 1 revenge retry per round · never shows the answer) -->
+    <div class="view view-retry" id="viewRetry">
+      <div class="rt-verdict" id="rtVerdict">❌ MISS!</div>
+      <div class="rt-feedback" id="rtFeedback">You picked #3 — not the Shiba. One more look?</div>
+      <div class="rt-card" id="rtCard">
+        <img id="rtImg" alt="" width="360" height="360" draggable="false">
+        <span class="rt-tag" id="rtTag">FIND · Shiba</span>
+      </div>
+      <div class="rt-hint" id="rtHint">Same order · same numbers · 5.0s to answer</div>
+      <button class="btn-retry" id="btnRetry" type="button" data-ad-slot="retry">🔁 RETRY <span class="rt-left">(1 LEFT)</span></button>
+      <button class="btn-skip" id="btnSkip" type="button">SKIP →</button>
+    </div>
   </main>
 </section>
 
@@ -542,6 +610,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     <div class="res-new" id="resNew">🎉 NEW BEST!</div>
     <div class="res-score"><span id="resScore">4</span><span class="res-of">/ 5</span></div>
     <div class="res-bar" id="resBar">🟩🟩🟥🟩🟩</div>
+    <div class="res-perfect" id="resPerfect">🏆 1ST-TRY PERFECT</div>
     <div class="res-rank" id="resRank">HAWK EYE 🦅</div>
     <div class="res-vs" id="resVs"></div>
     <div class="res-stats">
@@ -568,6 +637,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     <div class="bc-title" id="bcTitle"><span id="bcTitle1">👑 LEGEND!</span> <span id="bcTitle2">TOP 0.1%</span></div>
     <div class="bc-sub">16 animals · 0.13s each · 4.0s to answer</div>
     <img class="bc-img" id="bcImg" alt="" width="92" height="92" draggable="false">
+    <div class="bc-try" id="bcTry">🟩</div>
     <div class="bc-answer" id="bcAnswer">It was #7 · Shiba</div>
     <div class="bc-meta" id="bcMeta">You picked #12 · 2.34s</div>
     <div class="bc-btns">
@@ -582,10 +652,12 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 
 <script>
 /* ============================================================
-   ODD PAW v2.5 — ultra-fast flash animal counter (vanilla JS, zero deps)
+   ODD PAW v2.6 — ultra-fast flash animal counter (vanilla JS, zero deps)
    5 rounds: real animals flash by (0.38s → 0.20s each) — name the number
    the target animal passed at within 5.0s. A flawless 5/5 unlocks the
    hidden BONUS ROUND 6: 16 animals @ 0.13s, 4.0s to answer.
+   v2.6: each round gives ONE revenge retry (🔁 RETRY (1 LEFT)) on the first
+   miss / timeout — same order, same answer position. 🟩 first try · 🟨 retry · 🟥 fail.
    ============================================================ */
 (function () {
   'use strict';
@@ -664,6 +736,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   const CORRECT_RING_MS = 200, CORRECT_REVIEW_MS = 700;   // 0.9s total → auto next
   const WRONG_RING_MS = 260, WRONG_REVIEW_MS = 740;       // 1.0s total → auto next
   const TIMEOUT_REVIEW_MS = 900;
+  const SKIP_REVIEW_MS = 900;                              // v2.6 SKIP → red confirmed, reveal answer briefly
   /* wall-clock rhythm: steady 0.5s 5.0→2.0s, then 0.25s 2.0→0.0s */
   const TICKS = [4.5, 4.0, 3.5, 3.0, 2.5, 2.0, 1.75, 1.5, 1.25, 1.0, 0.75, 0.5, 0.25];
 
@@ -678,7 +751,8 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     results: [], score: 0, pending: null,
     best: 0, muted: false, vs: null, ready: false,
     hiddenAt: 0, pendingStart: false,
-    mode: 'normal', guessMs: GUESS_MS, bonusRec: null
+    mode: 'normal', guessMs: GUESS_MS, bonusRec: null,
+    attempt: 1, perfect: false
   };
   try { S.best = Math.max(0, Math.min(5, parseInt(localStorage.getItem(LS_BEST), 10) || 0)); } catch (e) {}
   try { S.muted = localStorage.getItem(LS_SOUND) === '0'; } catch (e) {}
@@ -973,13 +1047,15 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     timerBox: $('#timerBox'), timerNum: $('#timerNum'), timerFill: $('#timerFill'),
     viewReview: $('#viewReview'), rvVerdict: $('#rvVerdict'), rvCard: $('#rvCard'), rvImg: $('#rvImg'), rvNum: $('#rvNum'), rvAnswer: $('#rvAnswer'),
     btnNext: $('#btnNext'),
-    resCard: $('.res-card'), resNew: $('#resNew'), resScore: $('#resScore'), resBar: $('#resBar'), resRank: $('#resRank'), resVs: $('#resVs'),
+    viewRetry: $('#viewRetry'), rtVerdict: $('#rtVerdict'), rtFeedback: $('#rtFeedback'), rtCard: $('#rtCard'),
+    rtImg: $('#rtImg'), rtTag: $('#rtTag'), rtHint: $('#rtHint'), btnRetry: $('#btnRetry'), btnSkip: $('#btnSkip'),
+    resCard: $('.res-card'), resNew: $('#resNew'), resScore: $('#resScore'), resBar: $('#resBar'), resPerfect: $('#resPerfect'), resRank: $('#resRank'), resVs: $('#resVs'),
     stAvg: $('#stAvg'), stHit: $('#stHit'), stBest: $('#stBest'), resRounds: $('#resRounds'),
-    btnR6: $('#btnR6'), bonusCard: $('#bonusCard'), bcTitle: $('#bcTitle'), bcImg: $('#bcImg'),
+    btnR6: $('#btnR6'), bonusCard: $('#bonusCard'), bcTitle: $('#bcTitle'), bcImg: $('#bcImg'), bcTry: $('#bcTry'),
     bcTitle1: $('#bcTitle1'), bcTitle2: $('#bcTitle2'),
-    bcAnswer: $('#bcAnswer'), bcMeta: $('#bcMeta')
+    bcAnswer: $('#bcAnswer'), bcMeta: $('#bcMeta'), nyPill: $('#nyPill')
   };
-  const VIEWS = { preview: el.viewPreview, flash: el.viewFlash, guess: el.viewGuess, review: el.viewReview };
+  const VIEWS = { preview: el.viewPreview, flash: el.viewFlash, guess: el.viewGuess, review: el.viewReview, retry: el.viewRetry };
   let flashImgs = [];
   let pipsEls = [];
   let numBtns = [];
@@ -1126,7 +1202,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     el.pvImg.src = IMG[r.targetId];
     el.pvTag.textContent = r.extreme ? 'EXTREME!' : 'FIND THIS!';
     el.pvTag.classList.toggle('extreme', !!r.extreme);
-    el.pvHint.textContent = r.extreme ? '16 animals · 0.13s each · one shot 👀' : 'Which number will it be? 👀';
+    el.pvHint.textContent = r.extreme ? '16 animals · 0.13s each · 1 retry 🔁' : 'Which number will it be? 👀';
     el.guessName.textContent = r.targetName;
     // flash image stack (all decoded up front → zero flicker at 0.13s)
     el.flashImgs.innerHTML = '';
@@ -1164,6 +1240,8 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   function startRound(idx, t) {
     t = t || now();
     S.roundIdx = idx;
+    S.attempt = 1;                                   // v2.6: fresh round → revenge retry available
+    screens.game.classList.remove('second-try');
     S.round = buildRound(idx);
     S.flashIdx = -1;
     S.pending = null;
@@ -1259,19 +1337,32 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     const r = S.round;
     const ok = i === r.targetIdx;
     const resp = Math.max(0.05, (t - S.guessStart) / 1000);
-    const rec = { r: S.roundIdx, ok: ok, picked: i + 1, answer: r.targetIdx + 1, time: resp, timeout: false };
+    const attempt = S.attempt;
+    const rec = {
+      r: S.roundIdx, ok: ok, picked: i + 1, answer: r.targetIdx + 1, time: resp, timeout: false,
+      attempt: attempt, final: ok || attempt >= 2, skipped: false
+    };
     S.pending = rec;
 
-    for (let k = 0; k < numBtns.length; k++) if (k !== i && !(!ok && k === r.targetIdx)) numBtns[k].classList.add('dim');
-
     if (ok) {
+      for (let k = 0; k < numBtns.length; k++) if (k !== i) numBtns[k].classList.add('dim');
       btn.classList.add('right');
       burstAt(btn, 14, true);
       sCorrect(S.mode === 'bonus' ? 5 : S.roundIdx);
       el.answerBanner.className = 'answer-banner ok';
-      el.answerBanner.textContent = '✅ YES! It was ' + rec.answer + '!';
+      el.answerBanner.textContent = attempt === 2 ? '🟨 YES! 2nd try — it was ' + rec.answer + '!' : '✅ YES! It was ' + rec.answer + '!';
       setPhase('ring', CORRECT_RING_MS, t);
+    } else if (attempt === 1) {
+      // v2.6 first miss → show RETRY prompt, NEVER highlight or spell out the answer
+      for (let k = 0; k < numBtns.length; k++) numBtns[k].classList.add('dim');
+      btn.classList.add('wrong');
+      sWrong();
+      el.answerBanner.className = 'answer-banner bad';
+      el.answerBanner.textContent = '❌ MISS! 1 retry left 🔁';
+      setPhase('ring', WRONG_RING_MS, t);
     } else {
+      // second / final attempt missed → 🟥 confirmed, reveal the answer
+      for (let k = 0; k < numBtns.length; k++) if (k !== i && k !== r.targetIdx) numBtns[k].classList.add('dim');
       btn.classList.add('wrong');
       numBtns[r.targetIdx].classList.add('gold');
       sWrong();
@@ -1283,37 +1374,107 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 
   function onTimeout() {
     const r = S.round;
-    const rec = { r: S.roundIdx, ok: false, picked: null, answer: r.targetIdx + 1, time: S.guessMs / 1000, timeout: true };
+    const attempt = S.attempt;
+    const rec = {
+      r: S.roundIdx, ok: false, picked: null, answer: r.targetIdx + 1, time: S.guessMs / 1000, timeout: true,
+      attempt: attempt, final: attempt >= 2, skipped: false
+    };
     S.pending = rec;
     for (let k = 0; k < numBtns.length; k++) numBtns[k].classList.add('dim');
-    if (numBtns[r.targetIdx]) numBtns[r.targetIdx].classList.add('gold');
-    el.answerBanner.className = 'answer-banner bad';
-    el.answerBanner.textContent = "⏰ TIME'S UP! It was " + rec.answer + '!';
+    if (attempt === 1) {
+      // v2.6 first timeout → RETRY prompt without spoiling the answer
+      el.answerBanner.className = 'answer-banner bad';
+      el.answerBanner.textContent = "⏰ TIME'S UP! 1 retry left 🔁";
+    } else {
+      if (numBtns[r.targetIdx]) numBtns[r.targetIdx].classList.add('gold');
+      el.answerBanner.className = 'answer-banner bad';
+      el.answerBanner.textContent = "⏰ TIME'S UP! It was " + rec.answer + '!';
+    }
     sTimeUp();
-    setPhase('ring', 0, now()); // → review on the next frame
+    setPhase('ring', 0, now()); // → retry prompt or review on the next frame
   }
+
+  /* ---------- v2.6 RETRY prompt — shown only after a first miss/timeout ---------- */
+  function showRetryPrompt(rec) {
+    const r = S.round;
+    S.phase = 'retry';
+    el.rtVerdict.textContent = rec.timeout ? '⏰ TIME UP!' : '❌ MISS!';
+    el.rtVerdict.className = 'rt-verdict' + (rec.timeout ? ' to' : '');
+    el.rtFeedback.textContent = rec.timeout
+      ? 'Time ran out — take one more look?'
+      : ('You picked #' + rec.picked + ' — not the ' + r.targetName + '. One more look?');
+    el.rtImg.src = IMG[r.targetId];
+    el.rtImg.alt = r.targetName;
+    el.rtTag.textContent = 'FIND · ' + r.targetName;
+    el.rtHint.textContent = 'Same order · same numbers · ' + ((r.guessMs || GUESS_MS) / 1000).toFixed(1) + 's to answer';
+    setView('retry');
+  }
+
+  /* 🔁 RETRY (1 LEFT) — replay the exact same seq + answerIdx, flash + countdown again */
+  function retryAgain() {
+    if (S.phase !== 'retry') return;
+    ensureAudio();
+    sClick();
+    S.attempt = 2;
+    S.pending = null;
+    S.flashIdx = -1;
+    screens.game.classList.add('second-try');
+    for (let k = 0; k < pipsEls.length; k++) pipsEls[k].classList.remove('done', 'now');
+    for (let k = 0; k < flashImgs.length; k++) flashImgs[k].classList.remove('on');
+    el.answerBanner.textContent = '';
+    el.answerBanner.className = 'answer-banner';
+    sGo();
+    startFlash(now());
+    showFlash(0);          // first animal of the SAME sequence right away (no stale frame)
+  }
+
+  /* SKIP → — give up the retry, confirm 🟥, reveal the answer, next round */
+  function skipRetry() {
+    if (S.phase !== 'retry') return;
+    ensureAudio();
+    sClick();
+    const r = S.round;
+    const first = S.pending;
+    const rec = {
+      r: S.roundIdx, ok: false, picked: first ? first.picked : null, answer: r.targetIdx + 1,
+      time: first ? first.time : (r.guessMs || GUESS_MS) / 1000, timeout: !!(first && first.timeout),
+      attempt: S.attempt, final: true, skipped: true
+    };
+    S.pending = rec;
+    enterReview(now());
+  }
+  el.btnRetry.addEventListener('click', retryAgain);
+  el.btnSkip.addEventListener('click', skipRetry);
 
   /* ---------- review (0.8~0.9s) then auto-advance ---------- */
   function enterReview(t) {
     const rec = S.pending;
     const r = S.round;
     if (!rec) return;
+    if (!rec.final) { showRetryPrompt(rec); return; }   // v2.6 first miss → RETRY prompt (no spoiler)
     if (S.mode === 'bonus') {           // hidden boss: straight to the LEGEND / so-close screen
       S.bonusRec = rec;
       S.phase = 'idle';
       showBonusResult(rec);
       return;
     }
-    const dur = rec.timeout ? TIMEOUT_REVIEW_MS : (rec.ok ? CORRECT_REVIEW_MS : WRONG_REVIEW_MS);
+    const dur = rec.skipped ? SKIP_REVIEW_MS : rec.timeout ? TIMEOUT_REVIEW_MS : (rec.ok ? CORRECT_REVIEW_MS : WRONG_REVIEW_MS);
     S.results[rec.r] = rec;
     if (rec.ok) S.score++;
 
     el.rvImg.src = IMG[r.targetId];
     el.rvNum.textContent = String(rec.answer);
-    el.rvCard.className = 'rv-card ' + (rec.ok ? 'ok' : rec.timeout ? 'to' : 'bad');
-    el.rvVerdict.className = 'rv-verdict ' + (rec.ok ? 'ok' : rec.timeout ? 'to' : 'bad');
-    if (rec.ok) {
+    const rvCls = rec.ok ? (rec.attempt === 2 ? 'mid' : 'ok') : (rec.timeout ? 'to' : 'bad');
+    el.rvCard.className = 'rv-card ' + rvCls;
+    el.rvVerdict.className = 'rv-verdict ' + rvCls;
+    if (rec.ok && rec.attempt === 2) {
+      el.rvVerdict.textContent = '🟨 GOT IT!';
+      el.rvAnswer.textContent = 'It was ' + rec.answer + '! · 2nd try';
+    } else if (rec.ok) {
       el.rvVerdict.textContent = '✅ YES!';
+      el.rvAnswer.textContent = 'It was ' + rec.answer + '!';
+    } else if (rec.skipped) {
+      el.rvVerdict.textContent = '⏭ SKIPPED';
       el.rvAnswer.textContent = 'It was ' + rec.answer + '!';
     } else if (rec.timeout) {
       el.rvVerdict.textContent = "⏰ TIME'S UP!";
@@ -1481,22 +1642,38 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     for (let i = 0; i < S.results.length; i++) sum += S.results[i] ? S.results[i].time : GUESS_MS / 1000;
     return sum / ROUNDS.length;
   }
+  /* v2.6: 🟩 first-try hit · 🟨 retry hit · 🟥 fail */
+  function roundEmoji(r0) {
+    if (!r0 || !r0.ok) return '🟥';
+    return r0.attempt === 2 ? '🟨' : '🟩';
+  }
   function emojiBar() {
     let s = '';
-    for (let i = 0; i < ROUNDS.length; i++) s += (S.results[i] && S.results[i].ok) ? '🟩' : '🟥';
+    for (let i = 0; i < ROUNDS.length; i++) s += roundEmoji(S.results[i]);
     return s;
+  }
+  function isPerfectFirstTry() {
+    if (S.results.length < ROUNDS.length) return false;
+    for (let i = 0; i < ROUNDS.length; i++) {
+      const r0 = S.results[i];
+      if (!r0 || !r0.ok || r0.attempt !== 1) return false;
+    }
+    return true;
   }
 
   function showResult() {
     S.phase = 'idle';
     S.mode = 'normal';
     const score = S.score;
+    const perfect = score === 5 && isPerfectFirstTry();
+    S.perfect = perfect;
     el.resCard.style.display = '';
     el.bonusCard.classList.remove('on', 'win', 'lose', 'mock');
-    el.btnR6.classList.toggle('on', score === 5);   // hidden BONUS ROUND 6 appears only on a flawless 5/5
+    el.btnR6.classList.toggle('on', score === 5);   // hidden BONUS ROUND 6 appears only on a flawless 5/5 (🟩+🟨)
     S.resultCopy = copyFor(score);
     el.resScore.textContent = String(score);
     el.resBar.textContent = emojiBar();
+    el.resPerfect.classList.toggle('on', perfect);   // 🏆 1ST-TRY PERFECT — all five 🟩
     el.resRank.textContent = S.resultCopy;
     el.stAvg.textContent = avgTime().toFixed(2);
     el.stHit.textContent = String(score);
@@ -1505,9 +1682,11 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     for (let i = 0; i < ROUNDS.length; i++) {
       const r0 = S.results[i];
       const d = document.createElement('div');
-      d.className = 'rc ' + (r0 && r0.ok ? 'ok' : (r0 && r0.timeout ? 'to' : 'bad'));
-      const icon = r0 && r0.ok ? '✅' : (r0 && r0.timeout ? '⏰' : '❌');
-      d.innerHTML = '<span class="rc-r">R' + (i + 1) + '</span><b>' + (r0 ? r0.answer : '?') + '</b><span>' + icon + '</span>';
+      let cls = 'bad';
+      if (r0 && r0.ok) cls = r0.attempt === 2 ? 'try' : 'ok';
+      else if (r0 && r0.timeout) cls = 'to';
+      d.className = 'rc ' + cls;
+      d.innerHTML = '<span class="rc-r">R' + (i + 1) + '</span><b>' + (r0 ? r0.answer : '?') + '</b><span>' + roundEmoji(r0) + '</span>';
       el.resRounds.appendChild(d);
     }
 
@@ -1569,12 +1748,15 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     el.resCard.style.display = 'none';
     el.bonusCard.classList.remove('mock', 'win', 'lose');
     el.bonusCard.classList.add('on', win ? 'win' : 'lose');
-    if (win) { el.bcTitle1.textContent = '👑 LEGEND!'; el.bcTitle2.textContent = 'TOP 0.1%'; }
+    el.bcTry.textContent = win ? (rec.attempt === 2 ? '🟨' : '🟩') : '🟥';
+    if (win) { el.bcTitle1.textContent = '👑 LEGEND!'; el.bcTitle2.textContent = rec.attempt === 2 ? 'SAVED BY RETRY!' : 'TOP 0.1%'; }
     else { el.bcTitle1.textContent = '😂 So close,'; el.bcTitle2.textContent = 'legend!'; }
     el.bcImg.src = IMG[r.targetId];
     el.bcImg.alt = r.targetName;
     el.bcAnswer.textContent = 'It was #' + rec.answer + ' · ' + r.targetName;
-    if (rec.timeout) el.bcMeta.textContent = "⏰ Time's up — 4.0s gone!";
+    if (rec.skipped) el.bcMeta.textContent = '⏭ Skipped — it was #' + rec.answer + ' · ' + r.targetName;
+    else if (rec.timeout) el.bcMeta.textContent = "⏰ Time's up — 4.0s gone!";
+    else if (win && rec.attempt === 2) el.bcMeta.textContent = '🟨 2nd try — you picked #' + rec.picked + ' in ' + rec.time.toFixed(2) + 's · 0.13s × 16 survived';
     else if (win) el.bcMeta.textContent = 'You picked #' + rec.picked + ' in ' + rec.time.toFixed(2) + 's — 0.13s × 16 survived';
     else el.bcMeta.textContent = 'You picked #' + rec.picked + ' · ' + rec.time.toFixed(2) + 's';
     show('result');
@@ -1599,9 +1781,9 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     const rounds = [];
     for (let i = 0; i < ROUNDS.length; i++) {
       const r0 = S.results[i];
-      rounds.push('R' + (i + 1) + ':' + (r0 ? r0.answer : '?') + (r0 && r0.ok ? '✅' : (r0 && r0.timeout ? '⏰' : '❌')));
+      rounds.push('R' + (i + 1) + ':' + (r0 ? r0.answer : '?') + roundEmoji(r0));
     }
-    return '🐾 ODD PAW — ' + score + '/5 ' + emojiBar() + '\n' +
+    return '🐾 ODD PAW — ' + score + '/5 ' + emojiBar() + (S.perfect ? ' 🏆 1ST-TRY PERFECT' : '') + '\n' +
       (S.resultCopy || copyFor(score)) + ' · ⚡ ' + avgTime().toFixed(2) + 's avg\n' +
       rounds.join(' ') + '\n' +
       'Can you beat me? 👉 ' + battleUrl(score);
@@ -1646,6 +1828,8 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     S.results = []; S.score = 0; S.pending = null; S.phase = 'idle';
     S.mode = 'normal'; S.bonusRec = null;
     S.resultCopy = ''; S.reaction = '';
+    S.attempt = 1; S.perfect = false;
+    screens.game.classList.remove('second-try');
     el.resCard.classList.remove('mock');
     el.resRank.classList.remove('mock');
     show('game');
@@ -1659,6 +1843,7 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     sStart();
     S.mode = 'bonus'; S.bonusRec = null; S.pending = null; S.phase = 'idle';
     S.resultCopy = ''; S.reaction = '';
+    S.attempt = 1;
     el.resCard.style.display = '';
     el.bonusCard.classList.remove('on', 'win', 'lose', 'mock');
     show('game');
@@ -1685,18 +1870,30 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
     });
   });
 
+  /* ---------------- v2.6 New Year 2027 pill — auto 2026-12-31 ~ 2027-01-07 (inclusive, local time) ---------------- */
+  (function newYearPill() {
+    try {
+      const d = new Date();
+      const start = new Date(2026, 11, 31, 0, 0, 0, 0);   // Dec 31 2026 00:00
+      const end = new Date(2027, 0, 8, 0, 0, 0, 0);      // Jan 8 2027 00:00 (exclusive) → hides on its own after Jan 7
+      if (el.nyPill && d >= start && d < end) el.nyPill.classList.add('on');
+    } catch (e) {}
+  })();
+
   /* ---------------- tiny public hook (also used by QA) ---------------- */
   window.__oddpaw = {
     state: S,
     ready: function () { return S.ready; },
+    shareText: scoreText,
     info: function () {
       const r = S.round;
       return r ? {
         round: r.idx + 1, n: r.n, ms: r.ms, guessMs: r.guessMs, extreme: !!r.extreme,
         target: r.targetName, targetKey: r.targetKey, decoyKey: r.decoyKey,
         targetId: r.targetId, targetIdx: r.targetIdx, answer: r.targetIdx + 1, seq: r.seq.slice(),
-        mode: S.mode, phase: S.phase, score: S.score, results: S.results.length, bonus: S.bonusRec
-      } : { mode: S.mode, phase: S.phase, score: S.score, results: S.results.length, bonus: S.bonusRec };
+        mode: S.mode, phase: S.phase, score: S.score, results: S.results.length, bonus: S.bonusRec,
+        attempt: S.attempt, perfect: !!S.perfect
+      } : { mode: S.mode, phase: S.phase, score: S.score, results: S.results.length, bonus: S.bonusRec, attempt: S.attempt };
     },
     start: startGame,
     startBonus: startBonus
