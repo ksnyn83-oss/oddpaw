@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#F7F7F5">
 <title>ODD PAW — Which number was the Shiba? ⚡ Flash Animal Counter</title>
-<meta name="description" content="ODD PAW — a flash animal counter that gets mean. Real animals snap past in 0.34 → 0.17 seconds, 6 → 16 of them per round: which number was the Shiba? 5 rounds, 5 seconds to answer each — and a flawless run unlocks the hidden 0.13s BONUS ROUND 6. Free, no signup.">
+<meta name="description" content="ODD PAW — a flash animal counter that gets mean. Real animals snap past in 0.38 → 0.20 seconds, 6 → 14 of them per round: which number was the Shiba? 5 rounds, 5 seconds to answer each — and a flawless run unlocks the hidden 0.13s BONUS ROUND 6. Free, no signup.">
 <meta property="og:title" content="ODD PAW — Which number was the Shiba? ⚡">
-<meta property="og:description" content="Real animals flash past at 0.34 → 0.17s each, 6 → 16 per round. Catch the Shiba's number before the timer runs out — and don't get roasted. 5 rounds + a hidden 0.13s BONUS ROUND 6 for 5/5 legends!">
+<meta property="og:description" content="Real animals flash past at 0.38 → 0.20s each, 6 → 14 per round. Catch the Shiba's number before the timer runs out — and don't get roasted. 5 rounds + a hidden 0.13s BONUS ROUND 6 for 5/5 legends!">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C6FF3D'/%3E%3Cg fill='%23111111'%3E%3Cellipse cx='32' cy='41' rx='14' ry='11'/%3E%3Ccircle cx='16' cy='28' r='6'/%3E%3Ccircle cx='27' cy='19' r='6'/%3E%3Ccircle cx='38' cy='19' r='6'/%3E%3Ccircle cx='49' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E">
@@ -582,8 +582,8 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
 
 <script>
 /* ============================================================
-   ODD PAW v2.3 — ultra-fast flash animal counter (vanilla JS, zero deps)
-   5 rounds: real animals flash by (0.34s → 0.17s each) — name the number
+   ODD PAW v2.5 — ultra-fast flash animal counter (vanilla JS, zero deps)
+   5 rounds: real animals flash by (0.38s → 0.20s each) — name the number
    the target animal passed at within 5.0s. A flawless 5/5 unlocks the
    hidden BONUS ROUND 6: 16 animals @ 0.13s, 4.0s to answer.
    ============================================================ */
@@ -643,14 +643,15 @@ svg.logo{display:block;width:clamp(270px,80vw,390px);height:auto}
   };
 
   /* R1: cats vs shiba · R2: cats vs corgi · R3: orange cats vs shiba/golden
-     R4: white cats vs white dog/bunny · R5: final boss (16 @ 0.17s)
-     R6 (hidden bonus, unlocked only by a flawless 5/5): 16 @ 0.13s, 4.0s to answer */
+     R4: white cats vs white dog/bunny · R5: final boss (14 @ 0.20s)
+     R6 (hidden bonus, unlocked only by a flawless 5/5): 16 @ 0.13s, 4.0s to answer
+     v2.5 golden curve: 6@0.38 → 8@0.30 → 10@0.26 → 12@0.23 → 14@0.20 → 16@0.13 */
   const ROUNDS = [
-    { n: 6,  ms: 340, guessMs: 5000, themes: [['shiba', 'cat_mix']] },                                     // WARM UP
-    { n: 8,  ms: 260, guessMs: 5000, themes: [['corgi', 'cat_mix']] },                                     // SPEED UP
-    { n: 12, ms: 180, guessMs: 5000, themes: [['shiba', 'cat_orange'], ['golden', 'cat_orange']] },        // ORANGE RUSH
-    { n: 14, ms: 200, guessMs: 5000, themes: [['whitedog', 'cat_white'], ['bunny', 'cat_white']] },        // WHITE OUT — v2.4 eased 0.17s → 0.20s
-    { n: 16, ms: 170, guessMs: 5000, themes: [['shiba', 'boss'], ['cat_white', 'white_mix']] }             // FINAL BOSS — v2.4 eased 0.14s → 0.17s
+    { n: 6,  ms: 380, guessMs: 5000, themes: [['shiba', 'cat_mix']] },                                     // WARM UP
+    { n: 8,  ms: 300, guessMs: 5000, themes: [['corgi', 'cat_mix']] },                                     // SPEED UP
+    { n: 10, ms: 260, guessMs: 5000, themes: [['shiba', 'cat_orange'], ['golden', 'cat_orange']] },        // ORANGE RUSH — v2.5 eased 12@0.18s → 10@0.26s
+    { n: 12, ms: 230, guessMs: 5000, themes: [['whitedog', 'cat_white'], ['bunny', 'cat_white']] },        // WHITE OUT — v2.5 eased 14@0.20s → 12@0.23s
+    { n: 14, ms: 200, guessMs: 5000, themes: [['shiba', 'boss'], ['cat_white', 'white_mix']] }             // FINAL BOSS — v2.5 eased 16@0.17s → 14@0.20s
   ];
   const R6 = {
     idx: 5, n: 16, ms: 130, guessMs: 4000, extreme: true,
